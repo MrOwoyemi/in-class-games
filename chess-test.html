@@ -2317,7 +2317,7 @@
         <h1 id="home-title">Educational <span class="hl c1">In-Class</span> Games</h1>
         <p class="lede">Quick games to play on your own, in groups or as a whole class. Pick a subject to see its games.</p>
       </div>
-      <p class="notice" role="note"><b>Exam boards.</b> In Computing, key stage 4 (Years 9 to 11) follows the AQA GCSE Computer Science specification (8525), apart from typing practice and everyday online safety, and key stage 3 (Years 7 and 8) follows the national curriculum for computing. The English games are matched to WJEC Eduqas GCSE English Language (C700QS), which the English department uses. Creative iMedia follows OCR Cambridge Nationals in Creative iMedia (J834): Crew Call and Who’s It For? cover unit R093, and Guess the Logo supports the teaching of unit R094, topic area 1 (1.1). Maths and Science aren’t matched to an exam board: they follow general curriculum topics and may not match exactly what your course requires, so check them against your own specification. This site isn’t produced or endorsed by any exam board.</p>
+      <p class="notice" role="note"><b>Exam boards.</b> In Computing, key stage 4 (Years 9 to 11) follows the AQA GCSE Computer Science specification (8525), apart from typing practice and everyday online safety, and key stage 3 (Years 7 and 8) follows the national curriculum for computing. The English games are matched to WJEC Eduqas GCSE English Language (C700QS), which the English department uses. Creative iMedia follows OCR Cambridge Nationals in Creative iMedia (J834): Crew Call and Who’s It For? cover unit R093, and Guess the Logo supports the teaching of unit R094, topic area 1 (1.1). Maths and Science aren’t matched to an exam board: they follow general curriculum topics and may not match exactly what your course requires, so check them against your own specification. The exception is Question Chess, whose Maths, English and Science questions follow OCR GCSE Mathematics (J560), English Language (J351) and Combined Science A, Gateway (J250). This site isn’t produced or endorsed by any exam board.</p>
       <ul class="shelf" id="subjects" aria-label="Subjects"></ul>
     </section>
 
@@ -2692,7 +2692,7 @@
     </main>
 
     <footer class="site-foot">
-      <p><b>Exam boards.</b> In Computing, key stage 4 follows AQA GCSE Computer Science (8525), apart from typing practice and everyday online safety, and key stage 3 follows the national curriculum. English is matched to Eduqas GCSE English Language (C700QS). Creative iMedia follows OCR Creative iMedia (J834): unit R093, and Guess the Logo supports the teaching of unit R094. Maths and Science aren’t matched to an exam board, so check them against your own course. Not produced or endorsed by any exam board.</p>
+      <p><b>Exam boards.</b> In Computing, key stage 4 follows AQA GCSE Computer Science (8525), apart from typing practice and everyday online safety, and key stage 3 follows the national curriculum. English is matched to Eduqas GCSE English Language (C700QS). Creative iMedia follows OCR Creative iMedia (J834): unit R093, and Guess the Logo supports the teaching of unit R094. Maths and Science aren’t matched to an exam board, so check them against your own course. Question Chess follows OCR in all three subjects (J560, J351 and J250). Not produced or endorsed by any exam board.</p>
       <p><button type="button" class="btn-small" id="keys-btn" aria-pressed="true">Single-key shortcuts: on</button>
         Games can be played with single keys, like 1 to 4, Y and N, and the buzzer keys A, L, V and P. Turn them off if they get pressed by accident (for example with speech-input software); buttons and the Enter key still work.</p>
       <p><b>Private by design.</b> Everything runs in your web browser. Nothing you type, including pupils’ names, is sent anywhere, and saved word lists, scores and your own logos stay on the computer you use.</p>
@@ -2912,9 +2912,9 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     sq_maths: sqGame('sq_maths', 'maths', 'squared', 'Number, fractions, algebra, shape and data', 'number, fractions, algebra, shape and data'),
     sq_english: sqGame('sq_english', 'english', 'lined', 'Eduqas AO6 and AO2: spelling, punctuation, grammar, devices and homophones', 'spelling, punctuation, grammar, devices and homophones'),
     sq_science: sqGame('sq_science', 'science', 'squared', 'Cells, elements, food webs, forces and energy', 'cells, elements, food webs, forces and energy'),
-    chess_maths: chGame('chess_maths', 'maths', 'squared', 'Number, fractions, percentages, algebra, shape and data', 'number, algebra and shape'),
-    chess_english: chGame('chess_english', 'english', 'lined', 'Eduqas AO6 and AO2: spelling, punctuation, grammar, devices and homophones', 'spelling, punctuation, grammar and devices'),
-    chess_science: chGame('chess_science', 'science', 'squared', 'Cells, elements, food chains, forces, energy and electricity', 'cells, elements, forces and energy'),
+    chess_maths: chGame('chess_maths', 'maths', 'squared', 'OCR GCSE Maths (J560): number, algebra, ratio, geometry, probability and statistics. Easy and Medium are Foundation tier, Hard is Higher tier', 'number, algebra and shape'),
+    chess_english: chGame('chess_english', 'english', 'lined', 'OCR GCSE English Language (J351): spelling, punctuation and grammar, language and structure devices, and the terms for analysing texts', 'spelling, punctuation, grammar and devices'),
+    chess_science: chGame('chess_science', 'science', 'squared', 'OCR GCSE Combined Science A, Gateway (J250): biology, chemistry and physics, from cells and genes to moles, forces, electricity and waves', 'biology, chemistry and physics'),
     sq_ks3: sqGame('sq_ks3', 'computing', 'squared', 'Online safety, binary, Python, hardware and algorithms', 'online safety, binary, Python, hardware and algorithms'),
     sq_ks4: sqGame('sq_ks4', 'computing', 'squared', 'AQA 3.1 to 3.6: data, Boolean logic, networks, cyber security and programming', 'data, Boolean logic, networks, cyber security and programming'),
     sq_imedia: sqGame('sq_imedia', 'imedia', 'squared', 'R093 1.2, 2.1, 2.3 and 2.4, and R094 1.1', 'job roles, purpose, audience, research and visual identity'),
@@ -3408,6 +3408,12 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     }).join('');
   }
 
+  // Question Chess follows OCR, whatever the rest of the subject follows.
+  const CH_OCR_NOTES = {
+    maths: '<b>Question Chess</b> is the exception: its questions follow OCR GCSE Mathematics (J560), Foundation tier on Easy and Medium and Higher tier on Hard.',
+    english: '<b>Question Chess</b> is the exception: its questions follow OCR GCSE English Language (J351).',
+    science: '<b>Question Chess</b> is the exception: its questions follow OCR GCSE Combined Science A, Gateway (J250).',
+  };
   const NO_BOARD_NOTICE = '<b>Not matched to an exam board.</b> No exam board has been chosen and no exam board’s specification has been used, so the content follows general curriculum topics and may not match exactly what your course requires. Check it against your own specification before relying on it.';
   // Subjects matched to an exam board (Computing's are by key stage, below).
   const BOARD_NOTICES = {
@@ -3428,7 +3434,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     $('subject-blurb').textContent = s.blurb;
     // A subject split into key stages has a note for each one, inside its drop-down.
     $('subject-notice').hidden = Boolean(s.stages);
-    $('subject-notice').innerHTML = s.stages ? '' : BOARD_NOTICES[s.exam] || NO_BOARD_NOTICE;
+    $('subject-notice').innerHTML = s.stages ? '' : (BOARD_NOTICES[s.exam] || NO_BOARD_NOTICE) + (CH_OCR_NOTES[s.id] ? ` ${CH_OCR_NOTES[s.id]}` : '');
 
     if (!n) {
       const others = SUBJECTS.filter((x) => x.games.length);
@@ -16963,6 +16969,252 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     ],
   ];
 
+  // ---------- Question Chess: more questions, following OCR GCSE specifications ----------
+  // English: OCR GCSE English Language (J351): reading non-fiction and literary texts (language, structure,
+  // terminology and effects) and writing accurately (spelling, punctuation and grammar).
+  // Science: OCR GCSE Combined Science A, Gateway (J250): biology B1 to B6, chemistry C1 to C6, physics P1 to P6.
+  // Maths: OCR GCSE Mathematics (J560): Easy and Medium are Foundation tier, Hard is Higher tier.
+  // Not produced or endorsed by OCR. These are added to the questions above.
+  const CH_OCR = {
+    english: [
+      [ // Easy
+        ['Spell the word for a place where you can borrow books. It starts with l.', 'library', 'Say both r’s: li-brar-y.'],
+        ['Spell the month after January.', 'February', 'Don’t forget the first r: Feb-ru-ary.'],
+        ['Spell the plural of “mouse”.', 'mice', '“Mouse” has an irregular plural: mice.'],
+        ['Spell the plural of “tooth”.', 'teeth', '“Tooth” has an irregular plural: teeth.'],
+        ['Type the past tense of “run”.', 'ran', '“Run” is irregular: run, ran, run.'],
+        ['Type the past tense of “write”.', 'wrote', '“Write” is irregular: write, wrote, written.'],
+        ['Fill the gap with “are” or “our”: “___ house is blue.”', 'our', '“Our” means belonging to us.'],
+        ['Fill the gap with “no” or “know”: “I ___ the answer.”', 'know', '“Know” (with a silent k) is about knowledge.'],
+        ['Fill the gap with “hear” or “here”: “Come over ___.”', 'here', '“Here” is a place. You hear with your ear.'],
+        ['Fill the gap with “a” or “an”: “___ hour”.', 'an', 'The h in “hour” is silent, so it starts with a vowel sound.'],
+        ['Which punctuation mark shows a strong feeling, as at the end of “Watch out”? Type its name.', 'exclamation mark|exclamation point', 'An exclamation mark shows surprise, anger or excitement.'],
+        ['Which punctuation mark separates the items in a list, such as “eggs, milk and bread”? Type its name.', 'comma|commas', 'Commas separate the items in a list.'],
+        ['Write “can not” as one word with an apostrophe.', 'can’t', 'The apostrophe goes where the letters were taken out.'],
+        ['What do we call the person who writes a book? (It starts with a.)', 'author|writer', 'The author is the writer.'],
+        ['Is “I walked to school” written in the first person or the third person?', 'first person|first', '“I” and “we” show the first person.'],
+        ['Is “She walked to school” written in the first person or the third person?', 'third person|third', '“He”, “she” and “they” show the third person.'],
+        ['What is the opposite of “ancient”? (It starts with m.)', 'modern', 'Ancient and modern are antonyms.'],
+        ['Made-up stories are fiction. What do we call writing about real facts and events?', 'non-fiction|nonfiction|non fiction', 'Newspapers, letters and speeches are non-fiction.'],
+        ['What do we call the words characters say to each other in a story? (It starts with d.)', 'dialogue|dialog|speech', 'Dialogue is written inside speech marks.'],
+        ['Is “Paris is the capital of France” a fact or an opinion?', 'fact', 'A fact can be checked and proved.'],
+        ['Is “Pizza is the best food” a fact or an opinion?', 'opinion', 'An opinion is what someone thinks or feels.'],
+        ['What do we call the time and place where a story happens? (It starts with s.)', 'setting', 'The setting is where and when a story happens.'],
+        ['What do we call a group of sentences about one idea, starting on a new line?', 'paragraph', 'Start a new paragraph for a new time, place, topic or speaker.'],
+        ['What do we call the title of a newspaper article, in big letters at the top?', 'headline', 'Headlines grab the reader’s attention.'],
+        ['What type of word is “beautiful” in “a beautiful garden”?', 'adjective', 'An adjective describes a noun.'],
+      ],
+      [ // Medium
+        ['A speech that tries to make you agree is written to ___ you. (It starts with p.)', 'persuade', 'Texts are written to inform, explain, describe, argue or persuade.'],
+        ['Words chosen to make the reader feel strong emotions, such as “helpless, starving puppies”, are called ___ language.', 'emotive|emotive language', 'Emotive language makes the reader feel something.'],
+        ['“Stop wasting water.” What do we call a sentence that gives an order?', 'imperative|command|imperative sentence', 'Imperatives start with a bossy verb, such as “stop”.'],
+        ['Talking straight to the reader with “you” is called direct ___.', 'address|direct address', 'Direct address makes the reader feel involved.'],
+        ['A short personal story used to make a point is called an ___.', 'anecdote', 'Anecdotes make an argument feel real and personal.'],
+        ['What do we call weather that matches a character’s mood, such as a storm during an argument?', 'pathetic fallacy', 'Pathetic fallacy gives human feelings to the weather or setting.'],
+        ['The ideas and feelings a word suggests, beyond its meaning, are its ___. (It starts with c.)', 'connotations|connotation', '“Home” means a house, but connotes warmth and safety.'],
+        ['The writer’s attitude, shown by their words, such as angry, playful or serious, is called the ___.', 'tone', 'Tone is how the writing “sounds”.'],
+        ['Who a text is written for is called its ___.', 'audience', 'Think about the audience, purpose and form.'],
+        ['Why a text is written, such as to inform or to persuade, is called its ___.', 'purpose', 'Think about the audience, purpose and form.'],
+        ['Chatty, everyday language, such as “gonna” and “mate”, is called ___ language. (It starts with c.)', 'colloquial|informal', 'Colloquial language is informal.'],
+        ['A sentence with just one main clause, such as “The door slammed.”, is a ___ sentence.', 'simple|simple sentence', 'Short simple sentences can build tension.'],
+        ['Two main clauses joined by “and”, “but” or “or” make a ___ sentence.', 'compound|compound sentence', 'A compound sentence joins two equal clauses.'],
+        ['Words such as “however”, “firstly” and “in conclusion” that link ideas are called ___ markers.', 'discourse|discourse markers|connectives', 'Discourse markers guide the reader through a text.'],
+        ['A group of words linked to one topic, such as “battle, wounded, enemy”, is called a semantic ___.', 'field|semantic field', 'These words build a semantic field of war.'],
+        ['Putting two very different things side by side for contrast is called ___. (It starts with j.)', 'juxtaposition', 'Juxtaposition makes the contrast stand out.'],
+        ['A story told by “I” has a ___-person narrator.', 'first|first person', 'First-person narrators share their own thoughts.'],
+        ['A scene that goes back in time to an earlier event is called a ___.', 'flashback', 'Flashbacks are a structural device.'],
+        ['Repeating “s” sounds, as in “the snake slid silently”, is called ___.', 'sibilance', 'Sibilance can sound soft, sinister or secretive.'],
+        ['Descriptive language that creates pictures in the reader’s mind is called ___. (It starts with i.)', 'imagery', 'Similes, metaphors and the senses all create imagery.'],
+        ['“The wind howled.” Which device makes the wind seem human?', 'personification', 'Howling is something a person or animal does.'],
+        ['Fill the gap with “lose” or “loose”: “Don’t ___ your keys.”', 'lose', '“Lose” means to stop having; “loose” means not tight.'],
+        ['Fill the gap with “quiet” or “quite”: “The library was very ___.”', 'quiet', '“Quiet” means not noisy; “quite” means fairly.'],
+        ['Fill the gap with “bought” or “brought”: “I ___ a new coat at the shop.”', 'bought', '“Bought” is from buy; “brought” is from bring.'],
+        ['Fill the gap with “practice” or “practise”: “I need to ___ the piano.”', 'practise', 'In British English, practise (with an s) is the verb and practice (with a c) is the noun.'],
+        ['Fill the gap with “advice” or “advise”: “Can you give me some ___?”', 'advice', '“Advice” is the noun; “advise” is the verb.'],
+        ['Spell the word that means “our surroundings and the natural world”: e _ _ _ _ _ _ _ _ _ t.', 'environment', 'Don’t forget the n: environ-ment.'],
+        ['Spell the word that means “clearly, of course”: o _ _ _ _ _ _ _ y.', 'obviously', 'obvious + ly.'],
+        ['Spell the word for the group of people who run a country: g _ _ _ _ _ _ _ _ t.', 'government', 'There’s “govern” in government.'],
+        ['Spell the word that means “to happen”. It starts with o and has a double c.', 'occur', 'Double c, one r: occur.'],
+      ],
+      [ // Hard
+        ['Saying the opposite of what you mean, such as “Lovely weather!” in a storm, is called ___.', 'sarcasm|irony|verbal irony', 'Sarcasm is a mocking kind of verbal irony.'],
+        ['A gentler word used in place of a harsh one, such as “passed away” for “died”, is a ___.', 'euphemism', 'Euphemisms soften something unpleasant.'],
+        ['An overused phrase, such as “at the end of the day”, is called a ___.', 'cliché|cliche', 'Avoid clichés in your own writing.'],
+        ['Specialist words used by one group of people, such as doctors, are called ___.', 'jargon', 'Jargon can make a writer sound expert.'],
+        ['A story that ends where it began has a ___ structure.', 'cyclical|circular', 'A cyclical structure can show that nothing has changed.'],
+        ['In persuasion, an appeal to the reader’s emotions is called ___. (It starts with p.)', 'pathos', 'Ethos, pathos and logos are Aristotle’s three appeals.'],
+        ['In persuasion, an appeal to logic and evidence is called ___. (It starts with l.)', 'logos', 'Facts and statistics appeal to logos.'],
+        ['In persuasion, an appeal to the speaker’s expertise or good character is called ___. (It starts with e.)', 'ethos', 'An expert opinion appeals to ethos.'],
+        ['Words such as “must”, “should” and “could” are called ___ verbs.', 'modal|modal verbs', 'Modal verbs show how certain or necessary something is.'],
+        ['Words such as “best”, “worst” and “greatest” are called ___ adjectives.', 'superlative|superlatives', 'Superlatives show the most or least.'],
+        ['When the audience knows something a character doesn’t, it is called ___ irony.', 'dramatic', 'Dramatic irony builds tension.'],
+        ['How formal or informal a writer’s language is, is called the ___. (It starts with r.)', 'register', 'Match your register to your audience.'],
+        ['An unfair, one-sided view that favours one side is called ___.', 'bias', 'Biased writing leaves out the other side.'],
+        ['An object or idea that comes back again and again in a text, carrying meaning, is a ___. (It starts with m.)', 'motif', 'A motif links different parts of a text.'],
+        ['A chapter that ends at a tense moment, with the outcome unknown, ends on a ___.', 'cliffhanger', 'Cliffhangers make the reader want to read on.'],
+        ['The moment of highest tension in a story is called the ___.', 'climax', 'The climax is the turning point of the story.'],
+        ['Repeating vowel sounds close together, as in “go slow over the road”, is called ___.', 'assonance', 'Assonance repeats vowel sounds; alliteration repeats first sounds.'],
+        ['Two lines of poetry next to each other that rhyme are called a rhyming ___.', 'couplet', 'A rhyming couplet often ends a sonnet.'],
+        ['A poem with 14 lines is called a ___.', 'sonnet', 'Sonnets are often about love.'],
+        ['Is “Mistakes were made” active or passive?', 'passive', 'The passive voice hides who made the mistakes.'],
+        ['Fill the gap with “its” or “it’s”: “The dog wagged ___ tail.”', 'its', '“Its” (no apostrophe) means belonging to it.'],
+        ['Fill the gap with “than” or “then”: “She is taller ___ me.”', 'than', '“Than” compares; “then” is about time.'],
+        ['Fill the gap with “whose” or “who’s”: “___ coat is this?”', 'whose', '“Whose” asks who owns something; “who’s” means “who is”.'],
+        ['Fill the gap with “allowed” or “aloud”: “Read the poem ___.”', 'aloud', '“Aloud” means out loud; “allowed” means permitted.'],
+        ['Fill the gap with “led” or “lead”: “Yesterday she ___ the team to victory.”', 'led', 'The past tense of the verb “lead” is “led”.'],
+        ['Spell the word for a special right or advantage. It starts with p.', 'privilege', 'No d in privilege: priv-i-lege.'],
+        ['Spell the word for a list of questions for a survey. It starts with q.', 'questionnaire', 'Double n: question-naire.'],
+        ['Spell the word for naughty in a playful way. It starts with m.', 'mischievous', 'Only three syllables: mis-chie-vous.'],
+        ['Spell the word that means “awake and aware”. It starts with c.', 'conscious', 'con-scious: “sc” as in science.'],
+        ['Spell the word for a regular beat in music or poetry. It starts with r.', 'rhythm', '“Rhythm Helps Your Two Hips Move.”'],
+      ],
+    ],
+    science: [
+      [ // Easy
+        ['What is the chemical symbol for nitrogen?', 'N', 'Nitrogen is N.'],
+        ['What is the chemical symbol for helium?', 'He', 'Helium is He: a capital then a small letter.'],
+        ['What is the chemical symbol for calcium?', 'Ca', 'Calcium is Ca.'],
+        ['Which gas makes up most of the air (about 78%)?', 'nitrogen|N2', 'Air is about 78% nitrogen and 21% oxygen.'],
+        ['Which organ in the body filters the blood to make urine?', 'kidney|kidneys', 'The kidneys filter the blood.'],
+        ['Which organ uses acid to start digesting food? (It starts with s.)', 'stomach', 'The stomach makes hydrochloric acid.'],
+        ['Which part of a plant takes in water from the soil?', 'roots|root|root hair cells|root hairs', 'Root hair cells take in water and minerals.'],
+        ['What do plants need from the Sun to make their food?', 'light|sunlight|light energy', 'Photosynthesis needs light.'],
+        ['What do we call a material that lets electricity flow through it easily?', 'conductor|conductors|electrical conductor', 'Metals are good conductors.'],
+        ['What do we call a material that doesn’t let electricity flow, such as plastic?', 'insulator|insulators|electrical insulator', 'Insulators keep us safe from electric shocks.'],
+        ['What does a thermometer measure?', 'temperature', 'Temperature is measured in °C.'],
+        ['What is the unit of mass? (It starts with k.)', 'kilogram|kilograms|kg', 'Mass is measured in kilograms (kg).'],
+        ['What do we call a mixture made when a solid dissolves in a liquid, such as salt water?', 'solution', 'The solid is the solute and the liquid is the solvent.'],
+        ['Sugar dissolves in water. We say sugar is ___. (It starts with s.)', 'soluble', 'Things that don’t dissolve are insoluble.'],
+        ['Which method separates sand from water? (It starts with f.)', 'filtration|filtering|filter', 'Filter paper lets the water through but not the sand.'],
+        ['What is the name of the upward force of water on a floating object?', 'upthrust|buoyancy', 'Upthrust balances the weight of a floating object.'],
+        ['What do we call fuels such as coal, oil and gas, made from ancient living things?', 'fossil fuels|fossil fuel|fossil', 'Burning fossil fuels releases carbon dioxide.'],
+        ['What is the main gas in the natural gas used in cookers?', 'methane|CH4', 'Natural gas is mostly methane.'],
+        ['Is light faster or slower than sound?', 'faster', 'That’s why you see lightning before you hear thunder.'],
+        ['What do we call living things that are alike and can breed to have fertile young?', 'species', 'Members of a species can breed together.'],
+        ['What do we call the variety of living things in an area? (It starts with b.)', 'biodiversity', 'High biodiversity makes an ecosystem more stable.'],
+        ['Which gas do we breathe out more of than we breathe in?', 'carbon dioxide|CO2', 'Respiration makes carbon dioxide.'],
+        ['What do we call the tiny living things, such as bacteria and viruses, that cause disease?', 'pathogens|pathogen|microbes|germs', 'Pathogens cause communicable diseases.'],
+        ['Which energy store does a battery have?', 'chemical|chemical energy|chemical store', 'Batteries store energy in a chemical store.'],
+        ['What do we call a substance that cannot be broken down into anything simpler?', 'element', 'There are about 118 elements.'],
+        ['Which energy store does a hot object have more of? (It starts with t.)', 'thermal|thermal energy|thermal store', 'Heating an object fills its thermal energy store.'],
+      ],
+      [ // Medium
+        ['What do we call the loss of water vapour from a plant’s leaves?', 'transpiration', 'Transpiration pulls water up from the roots.'],
+        ['What are the tiny pores on a leaf that let gases in and out?', 'stomata|stoma', 'Guard cells open and close the stomata.'],
+        ['Which tubes carry water up a plant?', 'xylem', 'Xylem carries water and minerals up from the roots.'],
+        ['Which tubes carry sugars around a plant?', 'phloem', 'Phloem moves sugars in both directions (translocation).'],
+        ['What is a biological catalyst called?', 'enzyme|enzymes', 'Enzymes are proteins that speed up reactions.'],
+        ['Which enzyme breaks down starch into sugars? (It starts with a.)', 'amylase', 'Amylase is made in the salivary glands and pancreas.'],
+        ['Are tuberculosis and salmonella caused by bacteria or viruses?', 'bacteria|bacterium', 'Both are bacterial diseases, so antibiotics can treat them.'],
+        ['Which blood cells fight infection?', 'white blood cells|white blood cell|white cells|white', 'White blood cells make antibodies and engulf pathogens.'],
+        ['Which tiny parts of the blood help it to clot? (It starts with p.)', 'platelets|platelet', 'Platelets help form scabs.'],
+        ['Which hormone lowers the level of glucose in the blood?', 'insulin', 'Insulin is made by the pancreas.'],
+        ['The alleles an organism has, such as Bb, are its ___. (It starts with g.)', 'genotype', 'Genotype is the alleles; phenotype is the characteristic.'],
+        ['The characteristic you can see, such as brown eyes, is the ___. (It starts with p.)', 'phenotype', 'Phenotype depends on genes and the environment.'],
+        ['Darwin explained evolution by natural ___.', 'selection|natural selection', 'The best-adapted survive and pass on their genes.'],
+        ['What is the relative formula mass of water, H₂O? (H = 1, O = 16)', '18', '1 + 1 + 16 = 18.'],
+        ['What is the relative formula mass of carbon dioxide, CO₂? (C = 12, O = 16)', '44', '12 + 16 + 16 = 44.'],
+        ['Which separation method gets pure water from salty water? (It starts with d.)', 'distillation|simple distillation', 'The water evaporates and condenses; the salt stays behind.'],
+        ['Which method separates the different dyes in an ink? (It starts with c.)', 'chromatography|paper chromatography', 'The dyes move different distances up the paper.'],
+        ['What do we call an atom that has gained or lost electrons and has a charge?', 'ion|ions', 'Metals lose electrons to form positive ions.'],
+        ['What type of bond forms when atoms share pairs of electrons?', 'covalent|covalent bond|covalent bonds', 'Non-metals bond covalently.'],
+        ['What type of bond forms between oppositely charged ions?', 'ionic|ionic bond|ionic bonds', 'Metals and non-metals bond ionically.'],
+        ['Which gas turns limewater cloudy?', 'carbon dioxide|CO2', 'This is the test for carbon dioxide.'],
+        ['Which gas relights a glowing splint?', 'oxygen|O2', 'This is the test for oxygen.'],
+        ['Which gas burns with a squeaky pop when you hold a lit splint to it?', 'hydrogen|H2', 'This is the test for hydrogen.'],
+        ['Density = mass ÷ ___', 'volume', 'ρ = m ÷ V.'],
+        ['A 2 kg block has a volume of 0.001 m³. What is its density in kg/m³?', '2000', '2 ÷ 0.001 = 2,000 kg/m³.'],
+        ['What is the momentum of a 2 kg ball moving at 5 m/s? (in kg m/s)', '10', 'momentum = mass × velocity = 2 × 5 = 10 kg m/s.'],
+        ['A 2 kW kettle is on for 60 s. How much energy does it transfer, in J?', '120000', 'E = P × t = 2,000 × 60 = 120,000 J.'],
+        ['Efficiency = useful energy out ÷ ___ energy in', 'total', 'Efficiency is never more than 1 (100%).'],
+        ['In a series circuit, is the current the same everywhere? Type yes or no.', 'yes', 'In series, the current is the same at every point.'],
+        ['Which electromagnetic waves are used to cook food and for mobile phone signals? (It starts with m.)', 'microwaves|microwave', 'Microwaves are between radio waves and infrared.'],
+        ['What is the speed of a wave with a frequency of 5 Hz and a wavelength of 4 m? (in m/s)', '20', 'v = f × λ = 5 × 4 = 20 m/s.'],
+      ],
+      [ // Hard
+        ['How many moles are there in 36 g of water? (Mr = 18)', '2', 'moles = mass ÷ Mr = 36 ÷ 18 = 2.'],
+        ['How many moles are there in 88 g of carbon dioxide? (Mr = 44)', '2', 'moles = mass ÷ Mr = 88 ÷ 44 = 2.'],
+        ['What is the mass of 0.5 mol of sodium hydroxide, in g? (Mr = 40)', '20', 'mass = moles × Mr = 0.5 × 40 = 20 g.'],
+        ['What do we call a reaction where a substance loses electrons?', 'oxidation', 'OIL RIG: oxidation is loss, reduction is gain.'],
+        ['What do we call a reaction where a substance gains electrons?', 'reduction', 'OIL RIG: oxidation is loss, reduction is gain.'],
+        ['What do we call using electricity to break down an ionic compound?', 'electrolysis', 'The compound must be molten or dissolved.'],
+        ['In electrolysis, which electrode do positive ions move to?', 'cathode|negative electrode|negative', 'Positive ions are attracted to the negative cathode.'],
+        ['Which ion makes a solution acidic? Type its formula.', 'H+|hydrogen ion|hydrogen ions', 'Acids release H⁺ ions in water.'],
+        ['Which ion makes a solution alkaline? Type its formula.', 'OH-|hydroxide ion|hydroxide ions|hydroxide', 'Alkalis release OH⁻ ions in water.'],
+        ['How many times more H⁺ ions does a solution of pH 3 have than one of pH 4?', '10|ten', 'Each pH step is a factor of 10.'],
+        ['What do we call a reaction that can go both ways, shown by ⇌?', 'reversible|reversible reaction', 'In a closed system it reaches equilibrium.'],
+        ['What is the process that separates crude oil into fractions?', 'fractional distillation', 'Fractions with different boiling points condense at different heights.'],
+        ['Hydrocarbons with only single bonds, such as methane, are called ___.', 'alkanes|alkane', 'Alkanes have the general formula CₙH₂ₙ₊₂.'],
+        ['What is the name of the gap between two neurones?', 'synapse', 'Chemicals diffuse across the synapse.'],
+        ['Which hormone gets the body ready for “fight or flight”?', 'adrenaline|adrenalin', 'Adrenaline raises the heart rate.'],
+        ['Which hormone made by the ovaries controls the menstrual cycle? (It starts with o.)', 'oestrogen|estrogen', 'Oestrogen makes the lining of the uterus build up.'],
+        ['What do we call the process by which cells become specialised?', 'differentiation', 'Specialised cells have features suited to their job.'],
+        ['Unspecialised cells that can become many types of cell are called ___ cells.', 'stem|stem cells', 'Stem cells are found in embryos and bone marrow.'],
+        ['What do we call different versions of the same gene, such as B and b?', 'alleles|allele', 'Each person has two alleles of each gene.'],
+        ['An organism with two identical alleles, such as BB or bb, is called ___. (It starts with h.)', 'homozygous', 'Bb is heterozygous.'],
+        ['Two Bb parents have a child. What is the percentage chance it is bb?', '25|1/4|0.25', 'A Punnett square gives BB, Bb, Bb and bb: 1 in 4.'],
+        ['Bacteria that are no longer killed by an antibiotic are antibiotic-___.', 'resistant|antibiotic-resistant', 'Overusing antibiotics makes resistance more likely.'],
+        ['A 4 kg ball is lifted 5 m. How much gravitational potential energy does it gain, in J? (g = 10 N/kg)', '200', 'GPE = mgh = 4 × 10 × 5 = 200 J.'],
+        ['A device on 230 V takes a current of 2 A. What is its power in W?', '460', 'P = VI = 230 × 2 = 460 W.'],
+        ['A force of 10 N stretches a spring by 0.2 m. What is its spring constant, in N/m?', '50', 'k = F ÷ x = 10 ÷ 0.2 = 50 N/m.'],
+        ['A wave has a frequency of 50 Hz and a wavelength of 2 m. What is its speed in m/s?', '100', 'v = f × λ = 50 × 2 = 100 m/s.'],
+        ['The half-life is the time for half the radioactive ___ in a sample to decay. (It starts with n.)', 'nuclei|nucleus', 'Half-life can be from fractions of a second to billions of years.'],
+        ['Which radiation is stopped by a sheet of paper: alpha, beta or gamma?', 'alpha', 'Alpha is the most ionising but least penetrating.'],
+        ['Which radiation is a helium nucleus: alpha, beta or gamma?', 'alpha', 'An alpha particle is 2 protons and 2 neutrons.'],
+        ['A current of 3 A flows for 10 s. How much charge flows, in coulombs?', '30', 'Q = It = 3 × 10 = 30 C.'],
+        ['Fill the gap: kinetic energy = ½ × mass × ___', 'v²|v^2|speed squared|velocity squared|v squared', 'KE = ½mv².'],
+      ],
+    ],
+  };
+  ['english', 'science'].forEach((s) => CH_OCR[s].forEach((qs, i) => CH_BANKS[s][i].push(...qs)));
+
+  // OCR GCSE Maths (J560): more question makers. Easy and Medium are Foundation tier, Hard is Higher tier.
+  const chGcd = (x, y) => (y ? chGcd(y, x % y) : x);
+  const chMinus = (s) => String(s).replace(/-/g, '−');
+  const chSup = (n) => String(n).replace(/\d|-/g, (c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]));
+  CH_MATHS[0].push(
+    () => { const f = chPick([['1/2', 50], ['1/4', 25], ['3/4', 75], ['1/10', 10], ['1/5', 20], ['2/5', 40]]); return [`Write ${f[0]} as a percentage.`, `${f[1]}`, `${f[0]} = ${f[1]}/100 = ${f[1]}%.`]; },
+    () => { const k = chRand(1, 6); return [`A fair dice is rolled. What is the probability of rolling a ${k}? (as a fraction)`, '1/6', `There is 1 ${k} out of 6 equally likely numbers: 1/6.`]; },
+    () => { const n = chRand(1, 9) * 1000 + chRand(1, 9) * 100 + chRand(0, 9) * 10 + chRand(0, 9); const d = Math.floor(n / 100) % 10; return [`What is the value of the digit ${d} in ${n.toLocaleString('en-GB')}?`, `${d * 100}`, `It’s in the hundreds column, so it’s worth ${d * 100}.`]; },
+    () => { const a = chRand(2, 99) / 10; const m = chPick([10, 100]); const r = Math.round(a * m * 10) / 10; return [`What is ${a} × ${m}?`, `${r}`, `Multiplying by ${m} moves the digits ${m === 10 ? 'one place' : 'two places'} to the left: ${r}.`]; },
+    () => { const p = chRand(51, 999); const pay = p > 500 ? 1000 : 500; const ch = pay - p; const f = (x) => `£${(x / 100).toFixed(2)}`; return [`Something costs ${f(p)}. You pay with a ${f(pay).replace('.00', '')} note. How much change do you get? (in £)`, `${(ch / 100).toFixed(2)}|${ch / 100}`, `${f(pay)} − ${f(p)} = ${f(ch)}.`]; },
+    () => { const h = chRand(1, 4); const half = chPick([0, 30]); return [`How many minutes are there in ${h} hour${h > 1 ? 's' : ''}${half ? ' and 30 minutes' : ''}?`, `${h * 60 + half}`, `${h} × 60 = ${h * 60}${half ? `, + 30 = ${h * 60 + 30}` : ''} minutes.`]; },
+    () => { const xs = Array.from({ length: 5 }, () => chRand(2, 30)); const r = Math.max(...xs) - Math.min(...xs); return [`What is the range of ${xs.join(', ')}?`, `${r}`, `Range = biggest − smallest = ${Math.max(...xs)} − ${Math.min(...xs)} = ${r}.`]; },
+    () => { const m = chRand(2, 9); const xs = [m, m, chRand(10, 15), chRand(16, 20), chRand(21, 25)].sort(() => Math.random() - 0.5); return [`What is the mode of ${xs.join(', ')}?`, `${m}`, `The mode is the most common value: ${m}.`]; },
+    () => { const n = chPick([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 4, 6, 9, 15, 21, 25, 27]); const prime = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29].includes(n); return [`Is ${n} a prime number? Type yes or no.`, prime ? 'yes' : 'no', prime ? `${n} has exactly two factors: 1 and ${n}.` : `${n} has more than two factors, so it isn’t prime.`]; },
+    () => { const a = chRand(2, 9); const b = chRand(2, 9); return [`What is ${a} × ${b} × 10?`, `${a * b * 10}`, `${a} × ${b} = ${a * b}, then × 10 = ${a * b * 10}.`]; },
+  );
+  CH_MATHS[1].push(
+    () => { const r = chPick([[1, 2], [2, 3], [3, 4], [1, 3], [2, 5], [3, 5]]); const k = chRand(2, 9); return [`Simplify the ratio ${r[0] * k}:${r[1] * k}.`, `${r[0]}:${r[1]}`, `Divide both by ${k}: ${r[0]}:${r[1]}.`]; },
+    () => { const p = chPick([15, 35, 45, 12, 60]); const n = chRand(1, 9) * 20; return [`What is ${p}% of ${n}?`, `${(p * n) / 100}`, `10% of ${n} is ${n / 10}, 1% is ${n / 100}: ${p}% = ${(p * n) / 100}.`]; },
+    () => { const m = chRand(11, 99) / 10; const e = chRand(2, 5); const v = Math.round(m * 10 ** e); return [`Write ${m} × 10${chSup(e)} as an ordinary number.`, `${v}`, `Move the digits ${e} places to the left: ${v.toLocaleString('en-GB')}.`]; },
+    () => { const a = chRand(2, 6); const b = chRand(1, 9); return [`Expand ${a}(x + ${b}).`, `${a}x+${a * b}|${a * b}+${a}x`, `${a} × x = ${a}x and ${a} × ${b} = ${a * b}: ${a}x + ${a * b}.`]; },
+    () => { const a = chRand(2, 6); const b = chRand(3, 9); const c = chRand(1, a + b - 1); return [`Simplify ${a}x + ${b}x − ${c}x.`, `${a + b - c}x`, `${a} + ${b} − ${c} = ${a + b - c}, so ${a + b - c}x.`]; },
+    () => { const a = chRand(2, 9); const b = chRand(2, 9); const p = chRand(2, 5); return [`If a = ${a} and b = ${b}, what is ${p}a + b?`, `${p * a + b}`, `${p} × ${a} + ${b} = ${p * a + b}.`]; },
+    () => { const t = chRand(2, 5); const s = chPick([30, 40, 45, 50, 60, 70]); return [`A car travels ${s * t} km in ${t} hours. What is its average speed in km/h?`, `${s}`, `speed = distance ÷ time = ${s * t} ÷ ${t} = ${s} km/h.`]; },
+    () => { const k = chRand(1, 9); return [`The probability that it rains is 0.${k}. What is the probability that it doesn’t rain?`, `0.${10 - k}|${(10 - k) / 10}`, `The probabilities add up to 1: 1 − 0.${k} = 0.${10 - k}.`]; },
+    () => { const xs = Array.from({ length: 5 }, () => chRand(1, 30)); const m = [...xs].sort((x, y) => x - y)[2]; return [`What is the median of ${xs.join(', ')}?`, `${m}`, `In order: ${[...xs].sort((x, y) => x - y).join(', ')}. The middle one is ${m}.`]; },
+    () => { const a = chRand(60, 120); const b = chRand(60, 120); const c = chRand(40, 100); const d = 360 - a - b - c; if (d < 20) return [`Three angles in a quadrilateral are 90°, 90° and 100°. What is the fourth?`, '80', 'Angles in a quadrilateral add up to 360°: 360 − 280 = 80°.']; return [`Three angles in a quadrilateral are ${a}°, ${b}° and ${c}°. What is the fourth?`, `${d}`, `Angles in a quadrilateral add up to 360°: 360 − ${a + b + c} = ${d}°.`]; },
+    () => { const r = chRand(2, 10); return [`What is the area of a circle with radius ${r} cm? Give your answer in terms of π.`, `${r * r}π|${r * r}pi`, `Area = πr² = π × ${r}² = ${r * r}π cm².`]; },
+    () => { const p = chRand(1, 99); const d = p < 10 ? `0.0${p}` : `0.${p}`.replace(/0$/, ''); return [`Write ${d} as a percentage.`, `${p}`, `Multiply by 100: ${d} × 100 = ${p}%.`]; },
+    () => { const rate = chPick([110, 115, 120, 125, 130]); const n = chRand(1, 10) * 20; return [`£1 = €${(rate / 100).toFixed(2)}. How many euros do you get for £${n}?`, `${(rate * n) / 100}`, `${n} × ${(rate / 100).toFixed(2)} = €${(rate * n) / 100}.`]; },
+  );
+  CH_MATHS[2].push(
+    () => { const a = chRand(2, 9); const b = chRand(2, 9); return [`x${chSup(a)} × x${chSup(b)} = x to the power of what? Type the power.`, `${a + b}`, `Multiplying powers of the same base: add the powers. ${a} + ${b} = ${a + b}.`]; },
+    () => { const a = chRand(6, 12); const b = chRand(2, a - 1); return [`x${chSup(a)} ÷ x${chSup(b)} = x to the power of what? Type the power.`, `${a - b}`, `Dividing powers of the same base: subtract the powers. ${a} − ${b} = ${a - b}.`]; },
+    () => { const q = chPick([[64, 3, 4], [27, 3, 3], [8, 3, 2], [125, 3, 5], [16, 2, 4], [81, 2, 9], [100, 2, 10], [32, 5, 2]]); return [`What is ${q[0]} to the power of 1/${q[1]}?`, `${q[2]}`, `The power 1/${q[1]} means the ${q[1] === 2 ? 'square' : q[1] === 3 ? 'cube' : `${q[1]}th`} root: ${q[2]}${q[1] === 2 ? '²' : q[1] === 3 ? '³' : `^${q[1]}`} = ${q[0]}.`]; },
+    () => { const q = chPick([[2, 1], [2, 2], [3, 1], [3, 2], [4, 1], [5, 2], [10, 1], [10, 2]]); const v = q[0] ** q[1]; return [`What is ${q[0]} to the power of −${q[1]}? Give your answer as a fraction.`, `1/${v}${String(1 / v).length < 8 ? `|${1 / v}` : ''}`, `A negative power means 1 over: 1/${q[0]}${q[1] === 2 ? '²' : ''} = 1/${v}.`]; },
+    () => { const t = chPick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15], [7, 24, 25]]); return [`A right-angled triangle has shorter sides of ${t[0]} cm and ${t[1]} cm. How long is the hypotenuse, in cm?`, `${t[2]}`, `Pythagoras: ${t[0]}² + ${t[1]}² = ${t[0] ** 2} + ${t[1] ** 2} = ${t[2] ** 2}, and √${t[2] ** 2} = ${t[2]}.`]; },
+    () => { const p = chRand(1, 9); let q = chRand(1, 9); if (q === p) q += 1; const b = q - p; const c = -p * q; const bs = b === 0 ? '' : b > 0 ? ` + ${b === 1 ? '' : b}x` : ` − ${b === -1 ? '' : -b}x`; return [`Solve x²${bs} − ${-c} = 0. What is the positive solution?`, `${p}|x=${p}`, `It factorises to (x − ${p})(x + ${q}) = 0, so x = ${p} or x = −${q}.`]; },
+    () => { const P = chRand(1, 9) * 1000; const r = chPick([10, 20]); const v = (P * (100 + r) ** 2) / 10000; return [`£${P.toLocaleString('en-GB')} is invested at ${r}% compound interest a year. How much is it worth after 2 years? (in £)`, `${v}`, `× ${1 + r / 100} each year: ${P} × ${1 + r / 100}² = £${v.toLocaleString('en-GB')}.`]; },
+    () => { const o = chRand(2, 30) * 10; const r = chPick([10, 20, 40]); const n = (o * (100 + r)) / 100; return [`After a ${r}% increase, a price is £${n}. What was the price before? (in £)`, `${o}`, `£${n} is ${100 + r}% of the original: ${n} ÷ ${1 + r / 100} = £${o}.`]; },
+    () => { const a = chRand(2, 3); const b = chRand(1, 2); const e = chRand(2, 5); const f = chRand(2, 5); return [`(${a} × 10${chSup(e)}) × (${b === 1 ? 3 : 2} × 10${chSup(f)}) = ${a * (b === 1 ? 3 : 2)} × 10 to the power of what? Type the power.`, `${e + f}`, `Multiply the numbers and add the powers: ${e} + ${f} = ${e + f}.`]; },
+    () => { const t = chPick([['sin 30°', '0.5|1/2', '½'], ['cos 60°', '0.5|1/2', '½'], ['tan 45°', '1', '1'], ['cos 0°', '1', '1'], ['sin 90°', '1', '1'], ['sin 0°', '0', '0'], ['tan 0°', '0', '0'], ['cos 90°', '0', '0']]); return [`What is the exact value of ${t[0]}?`, t[1], `${t[0]} = ${t[2]}. Learn the exact values for 0°, 30°, 45°, 60° and 90°.`]; },
+    () => { const m = chRand(-4, 5) || 2; const x1 = chRand(0, 4); const y1 = chRand(-3, 5); const dx = chRand(1, 4); const x2 = x1 + dx; const y2 = y1 + m * dx; return [chMinus(`What is the gradient of the straight line through (${x1}, ${y1}) and (${x2}, ${y2})?`), `${m}`, chMinus(`gradient = change in y ÷ change in x = ${y2 - y1} ÷ ${dx} = ${m}.`)]; },
+    () => { const a = chRand(1, 6); const b = chRand(1, 6); return [`Expand (x + ${a})(x + ${b}).`, `x²+${a + b}x+${a * b}|x^2+${a + b}x+${a * b}`, `x × x + ${a}x + ${b}x + ${a * b} = x² + ${a + b}x + ${a * b}.`]; },
+    () => { const a = chRand(1, 6); let b = chRand(1, 6); if (b === a) b += 1; return [`Factorise x² + ${a + b}x + ${a * b}.`, `(x+${a})(x+${b})|(x+${b})(x+${a})`, `Find two numbers that add to ${a + b} and multiply to ${a * b}: ${a} and ${b}. So (x + ${a})(x + ${b}).`]; },
+  );
+
   // ---------- Question Chess: play the computer, and answer a question to make each move ----------
   // Each subject has its own copy (chess_maths, chess_english, chess_science) with its own settings and game.
   // A turn: click a piece that can move, answer the question, then move any piece. A right answer scores
@@ -17194,14 +17446,15 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   }
   function chNum(s) {
     const n = chNorm(s).replace(/^(-?)\./, (_, sign) => `${sign}0.`).replace(/^£/, '').replace(/^[a-z]=/, '')
-      .replace(/\s*(cm2|cm3|cm|mm|km|m\/s2|m\/s|n\/kg|kg|g|°c|°|degrees|%|j|n|v|w|a|s|hours|m|p)$/, '').trim();
+      .replace(/\s*(cm2|cm3|cm|mm|km\/h|km|m\/s2|kg m\/s|kgm\/s|m\/s|n\/kg|n\/m|kg\/m3|kg|g|°c|°|degrees|%|j|n|v|w|a|s|c|hours|minutes|m|p)$/, '').trim();
     return /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : NaN;
   }
   function chRight(said, q) {
     const s = chNorm(said);
     if (!s) return false;
     const n = chNum(said);
-    return q.a.some((a) => chNorm(a) === s || (!Number.isNaN(n) && chNum(a) === n));
+    const tight = (x) => chNorm(x).replace(/ /g, '');
+    return q.a.some((a) => chNorm(a) === s || tight(a) === tight(said) || (!Number.isNaN(n) && chNum(a) === n));
   }
 
   // ---- Turns ----
