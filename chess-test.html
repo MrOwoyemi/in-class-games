@@ -399,29 +399,43 @@
     content: ""; position: absolute; left: 18px; right: 8px; top: 16px; height: 20px;
     background: var(--label); border-radius: 2px;
   }
-  .game-list { display: grid; gap: 18px; }
+  .game-list { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); align-items: start; }
   .game-card {
-    display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr; overflow: hidden; min-width: 0;
     background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
   }
   .game-art {
-    display: grid; place-items: center; padding: 28px 22px;
+    display: grid; place-items: center; height: 15rem; overflow: hidden; padding: 18px;
     background-color: var(--paper);
     border-bottom: 1.5px solid var(--line);
   }
   .game-art .tape { justify-content: center; max-width: 22rem; }
-  .game-body { display: grid; gap: 12px; align-content: start; padding: 22px 24px 24px; min-width: 0; }
-  .game-body h2 { font-size: 2rem; letter-spacing: -.02em; }
+  .game-body { display: grid; gap: 12px; align-content: start; padding: 18px 20px 20px; min-width: 0; }
+  .game-body h2 { font-size: 1.6rem; letter-spacing: -.02em; }
+  .game-body .eyebrow { margin: 0; }
+  .game-card .game-actions .btn-primary { flex: 1 1 auto; }
+  .game-list > .ks-drop, .game-list > .empty { grid-column: 1 / -1; }
+  /* Each card's "About this game" drop-down */
+  .game-about { border-top: 1.5px solid var(--line); margin: 2px -20px -20px; }
+  .game-about > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px;
+    list-style: none; cursor: pointer; font-weight: 700;
+  }
+  .game-about > summary::-webkit-details-marker { display: none; }
+  .game-about > summary::after {
+    content: ""; flex: none; width: .55em; height: .55em; margin: 0 4px;
+    border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease;
+  }
+  .game-about[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .game-about > summary:hover { background: var(--paper); }
+  .about-body { display: grid; gap: 14px; padding: 4px 20px 20px; }
+  .about-body .meta { flex-direction: column; gap: 10px; }
   .game-summary { margin: 0; max-width: 56ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
   .meta dt { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
   .meta dd { margin: 0; font-weight: 700; }
   .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
   .progress-note { color: var(--ink-soft); }
-  @media (min-width: 760px) {
-    .game-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .game-art { border-bottom: 0; border-right: 1.5px solid var(--line); }
-  }
   .spell-preview { display: grid; gap: 6px; justify-items: center; text-align: center; }
   .spell-preview .compare-label { min-width: 0; }
   .spell-preview .word-mini { font-weight: 700; font-size: 2rem; letter-spacing: .05em; }
@@ -3286,7 +3300,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     renderCrumbs();
 
     if (state.screen === 'home') renderHome();
-    else if (state.screen === 'subject') renderSubject();
+    else if (state.screen === 'subject') { renderSubject(); fitArt(); }
     else game.render();
 
     const key = `${state.screen}:${state.subject}:${state.gameId}:${gameView}`;
@@ -3442,6 +3456,20 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     $('game-list').innerHTML = s.games.map((id) => gameCardHTML(GAMES[id], s, null)).join('');
   }
 
+  // The cards in the grid all have the same size picture: shrink any preview that's too tall to fit.
+  function fitArt() {
+    document.querySelectorAll('#game-list .game-art').forEach((a) => {
+      const c = a.firstElementChild;
+      if (!c || !a.clientHeight) return; // in a closed key stage drop-down
+      c.style.zoom = '';
+      const cs = getComputedStyle(a);
+      const room = a.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const k = room / c.scrollHeight;
+      if (k < 1) c.style.zoom = k.toFixed(3);
+    });
+  }
+  // Which games' "About this game" drop-downs are open, so a redraw (like switching who's playing) keeps them.
+  const openAbout = new Set();
   // A game's card on a subject page. stage: the key stage drop-down it's in, if the subject has them.
   function gameCardHTML(g, s, stage) {
     const who = state.who;
@@ -3452,27 +3480,33 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       return `<span class="vpill${on ? '' : ' off'}${m.id === who ? ' is-on' : ''}">${on ? '✓ ' : ''}${esc(m.label)}${on ? '' : ' (planned)'}</span>`;
     }).join('');
     const versionText = has ? g.versions[who] : 'not ready yet. You can play it on your own for now.';
+    const about = stage ? `${stage.id}:${g.id}` : g.id;
     return `
       <article class="game-card">
         <div class="game-art paper-${g.paper}" aria-hidden="true">${g.preview()}</div>
         <div class="game-body">
           <p class="eyebrow">${esc(placeTitle(s, stage))} game</p>
           <h2>${esc(g.title)}</h2>
-          <p class="game-summary">${esc(g.summary)}</p>
-          <dl class="meta">
-            <div><dt>Practises</dt><dd>${esc(g.skills)}</dd></div>
-            ${stage && stage.fits && stage.fits[g.id] ? `<div><dt>Curriculum map</dt><dd>${esc(stage.fits[g.id])}</dd></div>` : ''}
-            <div><dt>Players</dt><dd>${esc(g.players)}</dd></div>
-            <div><dt>Time</dt><dd>${esc(g.time)}</dd></div>
-          </dl>
-          <div class="versions">
-            <div class="vpills" aria-label="Versions">${vpills}</div>
-            <p class="version-note"><b>${esc(modeLabel(who))}:</b> ${esc(versionText)}</p>
-          </div>
           <div class="game-actions">
-            <button type="button" class="btn-primary" data-game="${g.id}"${stage ? ` data-stage="${stage.id}"` : ''}>${note ? 'Carry on with' : 'Play'} ${esc(g.title)}${!note && !has ? ' on your own' : ''}</button>
+            <button type="button" class="btn-primary" data-game="${g.id}"${stage ? ` data-stage="${stage.id}"` : ''}>${note ? 'Carry on' : 'Play'}${!note && !has ? ' on your own' : ''}<span class="sr"> ${esc(g.title)}</span></button>
             ${note ? `<span class="progress-note">${esc(note)}</span>` : ''}
           </div>
+          <details class="game-about" data-about="${about}"${openAbout.has(about) ? ' open' : ''}>
+            <summary>About this game<span class="sr">: ${esc(g.title)}</span></summary>
+            <div class="about-body">
+              <p class="game-summary">${esc(g.summary)}</p>
+              <dl class="meta">
+                <div><dt>Practises</dt><dd>${esc(g.skills)}</dd></div>
+                ${stage && stage.fits && stage.fits[g.id] ? `<div><dt>Curriculum map</dt><dd>${esc(stage.fits[g.id])}</dd></div>` : ''}
+                <div><dt>Players</dt><dd>${esc(g.players)}</dd></div>
+                <div><dt>Time</dt><dd>${esc(g.time)}</dd></div>
+              </dl>
+              <div class="versions">
+                <div class="vpills" aria-label="Versions">${vpills}</div>
+                <p class="version-note"><b>${esc(modeLabel(who))}:</b> ${esc(versionText)}</p>
+              </div>
+            </div>
+          </details>
         </div>
       </article>`;
   }
@@ -16283,11 +16317,17 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     // Remember which key stage drop-downs are open (toggle doesn't bubble, so listen as it goes down).
     $('subject-view').addEventListener('toggle', (e) => {
       const d = e.target;
+      if (d instanceof HTMLDetailsElement && d.dataset.about) {
+        if (d.open) openAbout.add(d.dataset.about); else openAbout.delete(d.dataset.about);
+        return;
+      }
       if (!(d instanceof HTMLDetailsElement) || !d.dataset.stage) return;
       openStages = openStages.filter((x) => x !== d.dataset.stage).concat(d.open ? [d.dataset.stage] : []);
       saveStages();
     }, true);
     document.addEventListener('keydown', onKey);
+    // Fit the previews whenever the list is shown, redrawn, resized or a key stage opens.
+    if (window.ResizeObserver) new ResizeObserver(fitArt).observe($('game-list'));
     $('who-switch').addEventListener('change', (e) => {
       if (e.target.name !== 'who') return;
       state.who = e.target.value;
