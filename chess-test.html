@@ -2253,6 +2253,24 @@
   .ch-moves .ch-mn { color: var(--ink-soft); }
   .ch-moves .ch-none { display: block; color: var(--ink-soft); }
   .ch-report { display: grid; gap: 10px; }
+  /* Two players */
+  .ch-players { display: grid; gap: 10px; }
+  .ch-player { display: grid; gap: 4px; align-content: start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; }
+  .ch-player.now { border-color: var(--pen); box-shadow: 0 0 0 2px var(--pen) inset; }
+  .ch-player h3 { margin: 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .ch-to-play { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pen); }
+  .ch-player-level { color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
+  .ch-to-play { margin-left: auto; }
+  .ch-player .ch-scoreline { display: grid; gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch-player .ch-scoreline dt { font-size: .68rem; }
+  .ch-player .ch-scoreline dd { font-size: 1.2rem; }
+  .ch-turn { display: inline-block; padding: 0 .4em; border-radius: 6px; border: 1.5px solid var(--ink); }
+  .ch-turn-w { background: #fff; color: #1b1f2e; }
+  .ch-turn-b { background: #1b1f2e; color: #fff; }
+  .ch-reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 14px; }
+  .ch-pcard { display: grid; gap: 10px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); }
+  .ch-pcard.won { border-color: var(--pen); box-shadow: 0 0 0 2px var(--pen) inset; }
+  .ch-pcard .eyebrow { margin: 0; }
   .ch-missed { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
   .ch-missed li { display: grid; gap: 4px; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; }
   .ch-missed p { margin: 0; }
@@ -17167,6 +17185,311 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     ],
   };
   ['english', 'science'].forEach((s) => CH_OCR[s].forEach((qs, i) => CH_BANKS[s][i].push(...qs)));
+  // More questions, so a long game (or two players on the same level) doesn't run out: about 110 a level.
+  const CH_MORE = {
+    english: [
+    [ // Easy
+      ['Spell the past tense of “say”. It has 4 letters.', 'said', 'Say → said: the y changes to i.'],
+      ['Spell the word for men, women and children: p _ _ p _ e.', 'people', 'Say it as it’s spelt: pe-o-ple.'],
+      ['Spell the plural of “lady”.', 'ladies', 'A consonant before the y: change y to i and add -es.'],
+      ['Spell the plural of “church”.', 'churches', 'Words ending in ch add -es.'],
+      ['Spell the past tense of “clap”.', 'clapped', 'One short vowel then one consonant: double the consonant.'],
+      ['Spell the opposite of “happy” by adding a prefix. It starts with u.', 'unhappy', 'un + happy: the prefix un- means not.'],
+      ['Spell the word that means “to think something is true”. It starts with b and has 7 letters.', 'believe', 'Never believe a lie: be-lie-ve.'],
+      ['Spell the season after summer. It starts with a.', 'autumn', 'Autumn ends with a silent n.'],
+      ['Spell the number 40 in words.', 'forty', 'Four has a u, but forty does not.'],
+      ['Spell the opposite of “easy”. It starts with d and has 9 letters.', 'difficult', 'Double f: dif-fi-cult.'],
+      ['Spell the word that means “all the time”. It starts with a and has 6 letters.', 'always', 'Only one l: al-ways.'],
+      ['Spell the plural of “leaf”.', 'leaves', 'Many words ending in f change to -ves.'],
+      ['Spell the plural of “woman”.', 'women', '“Woman” has an irregular plural: women.'],
+      ['Type the past tense of “eat”.', 'ate', '“Eat” is irregular: eat, ate, eaten.'],
+      ['Type the past tense of “think”.', 'thought', '“Think” is irregular: think, thought, thought.'],
+      ['Type the past tense of “swim”.', 'swam', '“Swim” is irregular: swim, swam, swum.'],
+      ['Fill the gap with “by”, “buy” or “bye”: “I want to ___ a new bike.”', 'buy', '“Buy” means to pay for something.'],
+      ['Fill the gap with “right” or “write”: “Please ___ your name at the top.”', 'write', '“Write” is what you do with a pen.'],
+      ['Fill the gap with “one” or “won”: “Our team ___ the match.”', 'won', '“Won” is the past tense of win.'],
+      ['Fill the gap with “flour” or “flower”: “A rose is a ___.”', 'flower', 'A flower grows; flour is used for baking.'],
+      ['Fill the gap with “knew” or “new”: “I got ___ shoes for my birthday.”', 'new', '“New” is the opposite of old; “knew” is from know.'],
+      ['Write “we are” as one word with an apostrophe.', 'we’re', 'The apostrophe replaces the a.'],
+      ['Write “will not” as one word with an apostrophe.', 'won’t', '“Will not” is unusual: it becomes won’t.'],
+      ['Write “the ball belonging to Tom” using an apostrophe, in 2 words.', 'Tom’s ball', 'One owner: apostrophe then s.'],
+      ['Which word is the verb in “My sister sings every morning”?', 'sings', 'Sings is the doing word.'],
+      ['Which word is the adjective in “The tall man laughed”?', 'tall', 'Tall describes the man.'],
+      ['Spell the plural of “sheep”.', 'sheep', 'Sheep stays the same in the plural.'],
+      ['What is the opposite of “empty”? (It starts with f.)', 'full', 'Empty and full are antonyms.'],
+      ['What is a word that means the same as “small”? (It starts with t and has 4 letters.)', 'tiny', 'Small and tiny are synonyms.'],
+      ['“He ran like the wind.” Is this a simile or a metaphor?', 'simile', 'A simile compares using “as” or “like”.'],
+      ['“Big bad bear.” Which device: alliteration or onomatopoeia?', 'alliteration', 'Alliteration repeats the same first sound.'],
+      ['How many syllables are in “caterpillar”?', '4|four', 'cat-er-pil-lar: 4 beats.'],
+      ['Which type of sentence is “Where is my bag?”: statement, question or command?', 'question', 'It asks something and ends with a question mark.'],
+      ['Which type of sentence is “The bus is late.”: statement, question or command?', 'statement', 'A statement tells you something.'],
+      ['What do we call the list of chapters at the front of a book? (It starts with c.)', 'contents|contents page|table of contents', 'The contents page shows where each chapter starts.'],
+      ['What do we call the short summary on the back cover of a book? (It starts with b.)', 'blurb', 'The blurb makes you want to read the book.'],
+      ['What do we call the person who tells a story? (It starts with n.)', 'narrator', 'The narrator is the voice telling the story.'],
+      ['What do we call a story about magic, dragons and imaginary worlds? (It starts with f.)', 'fantasy', 'Fantasy is a genre of fiction.'],
+      ['What do we call a doing or being word, such as “run” or “is”?', 'verb|verbs', 'Verbs show actions or states.'],
+      ['What do we call the curved marks ( ) that go round extra information? (It starts with b.)', 'brackets|bracket', 'Brackets hold extra information.'],
+      ['Which word needs a capital letter in “We visited london last summer”?', 'london', 'Names of places always need a capital letter.'],
+      ['Add a prefix to make the opposite of “possible”. (It starts with i.)', 'impossible', 'im + possible: im- means not.'],
+      ['Add a suffix to “care” to make a word meaning “full of care”.', 'careful', 'The suffix -ful has only one l.'],
+      ['Add -ing to “make”.', 'making', 'Drop the e before adding -ing.'],
+      ['Add -ing to “run”.', 'running', 'Short vowel, one consonant: double it.'],
+      ['What is the opposite of “loud”? (It starts with q.)', 'quiet', 'Loud and quiet are antonyms.'],
+      ['Fill the gap with “has” or “have”: “She ___ a red coat.”', 'has', '“She” takes “has”.'],
+      ['Fill the gap with “saw” or “seen”: “I have ___ that film.”', 'seen', '“Seen” needs “have” or “has”.'],
+      ['Spell the word for the position after seventh, as in “the ___ of May”.', 'eighth', 'eight + h: eighth.'],
+      ['Spell the opposite of “question”. It starts with a and has a silent w.', 'answer', 'The w in answer is silent.'],
+      ['Spell the word that means “not the same”: d _ _ _ _ _ _ _ t.', 'different', 'Say all three syllables: dif-fer-ent.'],
+      ['Type the past tense of “take”.', 'took', '“Take” is irregular: take, took, taken.'],
+    ],
+    [ // Medium
+      ['Spell the word for a disagreement. It starts with a and has 8 letters.', 'argument', 'argue loses its e: argument.'],
+      ['Spell the word that means “to let someone down”: d _ _ _ _ _ _ _ _ t.', 'disappoint', 'One s, two p’s: dis-ap-point.'],
+      ['Spell the word for a company that sells goods or services. It starts with b and has 8 letters.', 'business', 'There’s a “bus” in business.'],
+      ['Spell the word that means “straight away, at once”: i _ _ _ _ _ _ _ _ _ y.', 'immediately', 'Double m, then immediate + ly.'],
+      ['Spell the day after today. It starts with t.', 'tomorrow', 'One m, two r’s: to-mor-row.'],
+      ['Spell the word that ends a formal letter: “Yours s_______”.', 'sincerely', 'sincere + ly: keep the e.'],
+      ['Spell the word that means “the way someone looks”. It starts with a and has 10 letters.', 'appearance', 'appear + ance.'],
+      ['Spell the word that means “a chance to do something”: o _ _ _ _ _ _ _ _ _ y.', 'opportunity', 'Double p: op-por-tun-i-ty.'],
+      ['Spell the word that means “up to the time that”. It starts with u and has one l.', 'until', 'Until has one l; till has two.'],
+      ['What is the plural of “potato”?', 'potatoes', 'Potato and tomato add -es.'],
+      ['What is the plural of “cactus”?', 'cacti|cactuses', 'From Latin: cactus, cacti.'],
+      ['Write “would not” as one word with an apostrophe.', 'wouldn’t', 'The apostrophe replaces the o in not.'],
+      ['Write “they have” as one word with an apostrophe.', 'they’ve', 'The apostrophe replaces ha.'],
+      ['Write “should have” as one word with an apostrophe.', 'should’ve', 'Should’ve means should have, never “should of”.'],
+      ['What do we call the short line in “well-known” that joins two words? (It starts with h.)', 'hyphen', 'A hyphen joins words; a dash separates them.'],
+      ['What do we call the three dots … that show a pause or an unfinished thought? (It starts with e.)', 'ellipsis|ellipses', 'An ellipsis can build suspense.'],
+      ['What kind of noun is “happiness”, which names a feeling or idea: abstract or proper?', 'abstract|abstract noun', 'Abstract nouns name things you cannot touch.'],
+      ['What kind of noun is “London”, which always takes a capital letter: common or proper?', 'proper|proper noun', 'Proper nouns name particular people and places.'],
+      ['Words such as “the”, “a” and “this” that come before a noun are called ___. (It starts with d.)', 'determiners|determiner', 'Determiners tell you which noun or how many.'],
+      ['Which word is the conjunction in “We stayed inside because it rained”?', 'because', '“Because” joins the two clauses.'],
+      ['What tense is “I will play”: past, present or future?', 'future', '“Will” shows the future.'],
+      ['Change “I am running” into the past tense.', 'I was running|was running', '“Am” becomes “was” in the past.'],
+      ['Fill the gap with “doesn’t” or “don’t”: “He ___ like peas.”', 'doesn’t', '“He” takes “does”, so “doesn’t”.'],
+      ['Fill the gap with “them” or “those”: “Can I have ___ sweets?”', 'those', '“Those” points to a noun; “them” cannot.'],
+      ['Fill the gap with “passed” or “past”: “She ___ her driving test.”', 'passed', '“Passed” is the past tense of pass.'],
+      ['Fill the gap with “weather” or “whether”: “I don’t know ___ to go.”', 'whether', '“Whether” means if; weather is rain or sun.'],
+      ['Fill the gap with “piece” or “peace”: “Can I have a ___ of cake?”', 'piece', 'A piece of pie.'],
+      ['Fill the gap with “threw” or “through”: “We walked ___ the forest.”', 'through', '“Threw” is the past tense of throw.'],
+      ['Fill the gap with “breathe” or “breath”: “Take a deep ___.”', 'breath', '“Breath” is the noun; “breathe” is the verb.'],
+      ['Fill the gap with “desert” or “dessert”: “We had ice cream for ___.”', 'dessert', 'Dessert has two s’s, like a second helping.'],
+      ['A sentence with no main verb, such as “Silence.”, is called a ___ sentence. (It starts with m.)', 'minor|minor sentence', 'Minor sentences add drama and emphasis.'],
+      ['Which type of sentence is “What a beautiful day!”: statement, question, command or exclamation?', 'exclamation|exclamatory|exclamation sentence|exclamatory sentence', 'It starts with “what” and ends with an exclamation mark.'],
+      ['Numbers used as evidence, such as “9 out of 10 dentists agree”, are called ___. (It starts with s.)', 'statistics|statistic|stats', 'Statistics make an argument seem factual.'],
+      ['Quoting a specialist, such as a doctor, to support an argument is called expert ___. (It starts with o.)', 'opinion|opinions', 'Expert opinion makes an argument more believable.'],
+      ['Using “we” and “us” to put the reader on your side is using ___ pronouns. (It starts with i.)', 'inclusive|inclusive pronouns', 'Inclusive pronouns make the reader feel part of a group.'],
+      ['A group of lines in a poem, like a paragraph, is called a ___. (It starts with s.)', 'stanza|stanzas', 'Stanzas divide a poem into sections.'],
+      ['A poem that tells a story is called a ___ poem. (It starts with n.)', 'narrative|narrative poem', 'Narrative poems have characters and a plot.'],
+      ['The main problem or struggle in a story is the c _ _ _ _ _ _ t.', 'conflict', 'Conflict drives the plot forward.'],
+      ['The character who works against the hero is called the ___. (It starts with a.)', 'antagonist', 'The antagonist opposes the protagonist.'],
+      ['What does the prefix “pre-” mean, as in “preview”: before or after?', 'before', 'A preview is seen before.'],
+      ['What does the prefix “anti-” mean, as in “antisocial”: against or for?', 'against', 'Antisocial means against society.'],
+      ['What is the antonym of “generous”? (It starts with m.)', 'mean|miserly', 'A mean person does not like to share.'],
+      ['What is a synonym for “very angry”? (It starts with f and has 7 letters.)', 'furious', 'Furious means extremely angry.'],
+      ['What does “reluctant” mean: unwilling or excited?', 'unwilling', 'A reluctant person does not want to do something.'],
+      ['The opening line of a text, written to grab the reader’s attention, is called the ___. (It starts with h.)', 'hook', 'A hook makes the reader want to read on.'],
+    ],
+    [ // Hard
+      ['Spell the word for your inner sense of right and wrong. It starts with c and has 10 letters.', 'conscience', 'con + science: conscience.'],
+      ['Spell the noun from “maintain”, meaning “keeping something in good condition”.', 'maintenance', 'The ai becomes e: main-ten-ance.'],
+      ['Spell the word that means “not needed”: u _ _ _ _ _ _ _ _ _ y.', 'unnecessary', 'un + necessary: double n, one c, double s.'],
+      ['Spell the word that means “staying the same throughout”: c _ _ _ _ _ _ _ _ t.', 'consistent', 'It ends in -ent, not -ant.'],
+      ['Spell the word for “the way a word is said aloud”: p _ _ _ _ _ _ _ _ _ _ _ n.', 'pronunciation', 'Pronounce loses its o: pro-nun-ci-a-tion.'],
+      ['Spell the noun from “exist”, meaning “the state of being real”.', 'existence', 'It ends in -ence, not -ance.'],
+      ['Spell the word for a firm promise that something will happen. It starts with g.', 'guarantee', 'There’s a silent u after the g.'],
+      ['Spell the word that means “to keep pestering or attacking someone”. It starts with h.', 'harass', 'One r, two s’s: har-ass.'],
+      ['Which mark introduces an explanation, as in “I knew one thing ___ I had to run.”? (It starts with c.)', 'colon', 'A colon can introduce an explanation of what came before.'],
+      ['Joining two complete sentences with only a comma is an error called a comma ___. (It starts with s.)', 'splice|comma splice', 'Use a full stop, semicolon or conjunction instead.'],
+      ['In “Although it rained, we played”, is “Although it rained” a main or a subordinate clause?', 'subordinate|subordinate clause', 'It cannot stand alone as a sentence.'],
+      ['A clause starting with “who”, “which” or “that” that adds information about a noun is a ___ clause. (It starts with r.)', 'relative|relative clause', 'Relative clauses relate back to a noun.'],
+      ['What is the tense of “I have eaten”: past perfect or present perfect?', 'present perfect', 'Have/has + past participle is the present perfect.'],
+      ['Rewrite “The window was broken by Tom” in the active voice, in 4 words.', 'Tom broke the window', 'In the active voice, the doer comes first.'],
+      ['“If I were rich, I would travel.” Which mood is the verb “were” in? (It starts with s.)', 'subjunctive|subjunctive mood', 'The subjunctive is used for wishes and imagined situations.'],
+      ['A word made from the first letters of other words and said as a word, such as NASA, is an ___. (It starts with a.)', 'acronym', 'NASA: National Aeronautics and Space Administration.'],
+      ['Fill the gap with “imply” or “infer”: “From her smile, I ___ that she was pleased.”', 'infer', 'The reader infers; the writer implies.'],
+      ['Fill the gap with “discreet” or “discrete”: “Please be ___ and keep this secret.”', 'discreet', '“Discreet” means careful; “discrete” means separate.'],
+      ['Fill the gap with “elicit” or “illicit”: “The teacher tried to ___ an answer.”', 'elicit', '“Elicit” means draw out; “illicit” means illegal.'],
+      ['Fill the gap with “council” or “counsel”: “The local ___ voted to close the park.”', 'council', 'A council is a group; counsel is advice.'],
+      ['Using a part to stand for the whole, as in “all hands on deck”, is called ___. (It starts with s.)', 'synecdoche', 'The hands stand for the sailors.'],
+      ['A reference to another text, person or event, such as calling someone “a Romeo”, is an ___. (It starts with a.)', 'allusion', 'An allusion relies on the reader knowing the reference.'],
+      ['Deliberately playing something down, such as calling a hurricane “a bit breezy”, is called ___. (It starts with u.)', 'understatement', 'Understatement is the opposite of hyperbole.'],
+      ['A statement that seems to contradict itself but may be true, such as “Less is more”, is a ___. (It starts with p.)', 'paradox', 'A paradox makes the reader stop and think.'],
+      ['Running a sentence on from one line of poetry to the next with no punctuation is called ___. (It starts with e.)', 'enjambment|enjambement', 'Enjambment can create pace or a sense of flow.'],
+      ['A pause in the middle of a line of poetry, often shown by punctuation, is called a ___. (It starts with c.)', 'caesura|caesuras|caesurae|cesura', 'A caesura breaks up the rhythm of a line.'],
+      ['Giving animals human form and behaviour, such as a talking rabbit in a waistcoat, is called ___. (It starts with a.)', 'anthropomorphism', 'It goes further than personification.'],
+      ['A narrator whose account the reader cannot fully trust is called an ___ narrator.', 'unreliable', 'Unreliable narrators may lie, or misunderstand events.'],
+      ['A narrator who knows the thoughts and feelings of every character is ___. (It starts with o.)', 'omniscient|omniscient narrator', 'Omniscient means all-knowing.'],
+      ['Starting a story in the middle of the action is called “in ___ res”. Type all three words.', 'in medias res', 'Latin for “into the middle of things”.'],
+      ['The part of a story after the climax, where loose ends are tied up, is the ___. (It starts with r.)', 'resolution', 'The resolution resolves the conflict.'],
+      ['The opening part of a story that introduces the characters and setting is the ___. (It starts with e.)', 'exposition', 'Exposition sets up the story.'],
+      ['A speech by a character alone on stage, revealing their thoughts, is called a ___. (It starts with s.)', 'soliloquy', 'A soliloquy lets the audience hear private thoughts.'],
+      ['The regular pattern of stressed and unstressed syllables in poetry is called ___. (It starts with m.)', 'metre|meter', 'Metre gives a poem its rhythm.'],
+      ['A line of ten syllables with five unstressed–stressed beats is called iambic ___.', 'pentameter', 'Penta means five: five iambs per line.'],
+      ['Poetry with no regular rhyme or metre is called ___ verse. (It starts with f.)', 'free|free verse', 'Free verse can sound like natural speech.'],
+      ['Unrhymed poetry written in iambic pentameter is called ___ verse. (It starts with b.)', 'blank|blank verse', 'Shakespeare wrote much of his drama in blank verse.'],
+      ['Raising the other side’s view and then knocking it down is called a ___. (It starts with c.)', 'counter-argument|counterargument|counter argument', 'A counter-argument makes your case stronger.'],
+      ['A list without “and”, such as “I came, I saw, I conquered”, is called an ___ list. (It starts with a.)', 'asyndetic|asyndetic list|asyndeton', 'Asyndetic lists feel fast and urgent.'],
+      ['A list that repeats “and”, as in “the wind and the rain and the cold”, is a ___ list. (It starts with p.)', 'polysyndetic|polysyndetic list|polysyndeton', 'Polysyndetic lists feel slow and overwhelming.'],
+      ['A meaning hidden beneath the surface of what is said is called ___. (It starts with s.)', 'subtext', 'Readers infer subtext from clues.'],
+      ['A joke that plays on a word with two meanings is a ___. (It starts with p.)', 'pun', 'Puns are common in headlines.'],
+      ['Hard consonant sounds such as p, b, t and d, which can sound harsh, are called ___. (It starts with p.)', 'plosives|plosive|plosive sounds', 'Plosives burst out of the mouth.'],
+      ['What does the prefix “mal-” mean, as in “malfunction”: bad or good?', 'bad|badly', 'A malfunction is a bad or faulty function.'],
+      ['What does “bene-” mean, as in “benefit”: good or bad?', 'good|well', 'Bene is Latin for well.'],
+      ['What is the antonym of “transparent”? (It starts with o.)', 'opaque', 'Light cannot pass through something opaque.'],
+      ['“You walk into the room and freeze.” Which person is this written in: first, second or third?', 'second|second person', '“You” shows the second person.'],
+    ],
+  ],
+    science: [
+    [ // Easy
+      ['Which organ in your head controls the rest of your body?', 'brain|the brain', 'The brain sends messages along nerves to control the body.'],
+      ['Which part of a plant makes most of its food? (It starts with l.)', 'leaf|leaves', 'Leaves are full of chloroplasts for photosynthesis.'],
+      ['What do we call the framework of bones that supports your body?', 'skeleton', 'The skeleton supports, protects and helps us move.'],
+      ['Which part of a flower’s stamen makes pollen? (It starts with a.)', 'anther|anthers', 'The anther sits on top of the filament and makes pollen.'],
+      ['Which blood cells carry oxygen around the body?', 'red blood cells|red blood cell|red cells|red cell|red', 'Red blood cells contain haemoglobin, which carries oxygen.'],
+      ['What is the yellowish liquid part of the blood called?', 'plasma', 'Plasma carries the blood cells, dissolved food and waste.'],
+      ['What is the largest organ of the human body? (It covers you.)', 'skin|the skin', 'The skin is an organ that protects the body.'],
+      ['Which tube carries food from your mouth to your stomach? (It starts with o.)', 'oesophagus|esophagus', 'The oesophagus is also called the gullet.'],
+      ['Most digested food is absorbed into the blood in the ___ intestine. Is it the small or large intestine?', 'small|small intestine', 'The small intestine absorbs food; the large intestine absorbs water.'],
+      ['What do we call the place where an organism lives? (It starts with h.)', 'habitat', 'A habitat provides food, water and shelter.'],
+      ['Which part of a plant cell is filled with cell sap? (It starts with v.)', 'vacuole|permanent vacuole', 'The vacuole keeps the cell firm.'],
+      ['Which nutrient do we need for growth and repair? (It starts with p.)', 'protein|proteins', 'Meat, fish, eggs and beans are rich in protein.'],
+      ['Which nutrient in bread and pasta is our main source of energy? (It starts with c.)', 'carbohydrate|carbohydrates|starch', 'Carbohydrates such as starch give us energy.'],
+      ['Muscles such as the biceps and triceps work in pairs. What are these pairs called? (It starts with a.)', 'antagonistic|antagonistic muscles|antagonistic pair|antagonistic pairs', 'When one muscle contracts, the other relaxes.'],
+      ['In which organ does a baby develop inside its mother? (It starts with u.)', 'uterus|womb', 'The uterus is also called the womb.'],
+      ['What do we call a group of similar cells working together, such as muscle? (It starts with t.)', 'tissue|tissues', 'Cells make tissues, tissues make organs.'],
+      ['Iodine solution is orange-brown. What colour does it turn when starch is present?', 'blue-black|blue black|black|blue|dark blue|purple|dark purple', 'Iodine turns blue-black with starch.'],
+      ['Which organs do fish use to take oxygen from water?', 'gills|gill', 'Gills take dissolved oxygen out of the water.'],
+      ['What is the chemical symbol for sulfur?', 'S', 'Sulfur is S.'],
+      ['What is the chemical symbol for chlorine?', 'Cl', 'Chlorine is Cl: a capital then a small letter.'],
+      ['What is the chemical symbol for magnesium?', 'Mg', 'Magnesium is Mg.'],
+      ['What is it called when a liquid turns into a solid?', 'freezing|freeze|solidifying|solidification', 'Freezing turns a liquid into a solid.'],
+      ['What is it called when a solid turns straight into a gas, like dry ice? (It starts with s.)', 'sublimation|subliming|sublime', 'Sublimation skips the liquid state.'],
+      ['A solution has a pH of 12. Is it an acid, an alkali or neutral?', 'alkali|alkaline', 'Above pH 7 is alkaline.'],
+      ['What colour does universal indicator turn in a neutral solution?', 'green', 'Neutral (pH 7) is green.'],
+      ['What are the tiny particles that every element is made of? (It starts with a.)', 'atom|atoms', 'Each element is made of one type of atom.'],
+      ['Which method gets salt crystals from salt water by heating off the water? (It starts with e.)', 'evaporation|evaporating|evaporate', 'The water evaporates and the salt is left behind.'],
+      ['In which state of matter are the particles packed closest together, only vibrating in place?', 'solid|solids', 'Particles in a solid are in fixed positions.'],
+      ['Iron rusts when it reacts with oxygen and which other substance?', 'water|H2O|moisture', 'Rusting needs both oxygen and water.'],
+      ['What do we call the table that lists all the elements in order?', 'periodic table', 'The periodic table orders elements by atomic number.'],
+      ['Which gas from the air does a fire need to keep burning?', 'oxygen|O2', 'Fires need fuel, heat and oxygen.'],
+      ['In a solution, what do we call the liquid that the solute dissolves in? (It starts with s.)', 'solvent', 'In salt water, water is the solvent.'],
+      ['Burning a fuel in oxygen is called ___. (It starts with c.)', 'combustion', 'Combustion releases energy as heat and light.'],
+      ['Which metal is a liquid at room temperature?', 'mercury|Hg', 'Mercury was once used in thermometers.'],
+      ['What is the unit of length? (It starts with m.)', 'metre|metres|meter|meters|m', 'Length is measured in metres (m).'],
+      ['What is the unit of time? (It starts with s.)', 'second|seconds|s', 'Time is measured in seconds (s).'],
+      ['What word describes an object that gives out its own light, such as the Sun? (It starts with l.)', 'luminous', 'The Moon is not luminous: it reflects sunlight.'],
+      ['Which instrument measures force? (It starts with n.)', 'newtonmeter|newton meter|newton-meter|newtonmeters|newton meters', 'A newtonmeter has a spring inside that stretches.'],
+      ['Two north poles of magnets are pushed together. Do they attract or repel?', 'repel|repels', 'Like poles repel; opposite poles attract.'],
+      ['How many planets are there in our solar system?', '8|eight', 'Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.'],
+      ['What forms behind an opaque object when it blocks light?', 'shadow|shadows', 'Light travels in straight lines, so it cannot get round.'],
+      ['Sound can travel through solids, liquids and gases. What can it not travel through? (It starts with v.)', 'vacuum|a vacuum', 'Sound needs particles to vibrate, and a vacuum has none.'],
+      ['What is the natural satellite that orbits the Earth?', 'Moon|the Moon', 'The Moon takes about 27 days to orbit the Earth.'],
+      ['In which unit is the loudness of sound measured? (It starts with d.)', 'decibel|decibels|dB', 'Loudness is measured in decibels (dB).'],
+      ['Which part of a circuit can be opened to stop the current flowing?', 'switch', 'An open switch makes a gap in the circuit.'],
+      ['What do we call two or more electrical cells joined together?', 'battery|batteries', 'A battery is a set of cells.'],
+      ['Which renewable energy resource uses moving air to turn turbines?', 'wind|wind power|wind energy', 'Wind turbines turn kinetic energy of air into electricity.'],
+      ['Which renewable energy resource uses panels that turn sunlight into electricity?', 'solar|solar power|solar energy|solar panels|solar cells', 'Solar cells transfer light energy to electricity.'],
+      ['When all the colours of the rainbow are mixed together as light, what colour do you see?', 'white', 'White light is a mixture of all the colours.'],
+      ['What do we call splitting white light into colours with a prism? (It starts with d.)', 'dispersion', 'Each colour refracts by a different amount.'],
+      ['How many days does the Earth take to orbit the Sun? (to the nearest whole day)', '365|365.25', 'One orbit takes about 365¼ days: one year.'],
+      ['Air resistance is a force that slows down moving objects. What is another name for it? (It starts with d.)', 'drag', 'Drag acts against motion through air or water.'],
+    ],
+    [ // Medium
+      ['What is the name of the process plants use to make glucose using light?', 'photosynthesis', 'carbon dioxide + water → glucose + oxygen.'],
+      ['Which type of respiration happens without oxygen?', 'anaerobic|anaerobic respiration', 'Anaerobic respiration releases less energy than aerobic.'],
+      ['During hard exercise, anaerobic respiration in muscles makes which substance? (It starts with l.)', 'lactic acid|lactate', 'glucose → lactic acid in muscles.'],
+      ['Yeast respiring without oxygen makes carbon dioxide and which other substance? (It’s used in brewing.)', 'ethanol|alcohol', 'This is fermentation: glucose → ethanol + carbon dioxide.'],
+      ['Which type of enzyme breaks down proteins? (It starts with p.)', 'protease|proteases|pepsin', 'Proteases break proteins into amino acids.'],
+      ['Which enzyme breaks down fats (lipids)? (It starts with l.)', 'lipase|lipases', 'Lipase breaks lipids into fatty acids and glycerol.'],
+      ['Which green liquid made by the liver helps break down fats?', 'bile', 'Bile is stored in the gall bladder and emulsifies fats.'],
+      ['What are the tiny finger-like projections lining the small intestine called?', 'villi|villus', 'Villi give a huge surface area for absorbing food.'],
+      ['In which tiny air sacs in the lungs does gas exchange happen?', 'alveoli|alveolus', 'Oxygen diffuses from the alveoli into the blood.'],
+      ['Which blood vessels have walls only one cell thick?', 'capillaries|capillary', 'Thin walls let substances diffuse in and out.'],
+      ['Which sex hormone is made by the testes?', 'testosterone', 'Testosterone controls male puberty and sperm production.'],
+      ['A fast, automatic response, such as pulling your hand off a hot plate, is called a ___ action.', 'reflex|reflex action', 'Reflexes protect the body without thinking.'],
+      ['Flu can spread from person to person. What do we call this type of disease? (It starts with c.)', 'communicable|contagious', 'Communicable diseases are caused by pathogens.'],
+      ['Which proteins do white blood cells make that stick to specific pathogens?', 'antibodies|antibody', 'Each antibody fits one type of antigen.'],
+      ['What are the thread-like structures made of DNA in the nucleus called?', 'chromosomes|chromosome', 'Human body cells have 23 pairs of chromosomes.'],
+      ['What is the chemical symbol for copper?', 'Cu', 'Cu comes from the Latin cuprum.'],
+      ['What is the chemical symbol for zinc?', 'Zn', 'Zinc is Zn.'],
+      ['What is the chemical formula of hydrochloric acid?', 'HCl', 'One hydrogen and one chlorine.'],
+      ['What is the chemical formula of sodium hydroxide?', 'NaOH', 'Sodium, oxygen and hydrogen.'],
+      ['What do we call the substances at the start of a chemical reaction?', 'reactants|reactant', 'Reactants turn into products.'],
+      ['Hydrochloric acid reacts with sodium hydroxide. Which salt forms?', 'sodium chloride|NaCl', 'Hydrochloric acid makes chloride salts.'],
+      ['What do we call the salts made from sulfuric acid? (They end in -ate.)', 'sulfates|sulfate|sulphates|sulphate', 'For example, copper sulfate.'],
+      ['Which acid makes salts called nitrates?', 'nitric acid|nitric|HNO3', 'Nitric acid makes nitrates.'],
+      ['What is the atomic number of oxygen?', '8', 'Oxygen has 8 protons.'],
+      ['A more reactive metal pushes a less reactive metal out of its compound. What is this reaction called? (It starts with d.)', 'displacement|displacement reaction', 'For example, iron displaces copper from copper sulfate.'],
+      ['Which metal must be extracted by electrolysis because it is more reactive than carbon: iron or aluminium?', 'aluminium|aluminum|Al', 'Iron can be extracted with carbon; aluminium cannot.'],
+      ['What are the vertical columns of the periodic table called?', 'groups|group', 'Elements in a group have similar properties.'],
+      ['What do we call the minimum energy needed to start a reaction? (It starts with a.)', 'activation energy|activation', 'Particles must collide with at least the activation energy.'],
+      ['Plastics are made of very long-chain molecules. What are these called? (It starts with p.)', 'polymers|polymer', 'Polymers are made by joining many small monomers.'],
+      ['A car travels 300 m in 20 s. What is its speed in m/s?', '15', 'speed = distance ÷ time = 300 ÷ 20 = 15 m/s.'],
+      ['A cyclist travels at 4 m/s for 30 s. How far does she go, in m?', '120', 'distance = speed × time = 4 × 30 = 120 m.'],
+      ['A force of 100 N acts on an area of 2 m². What is the pressure in Pa? (Type just the number.)', '50', 'pressure = force ÷ area = 100 ÷ 2 = 50 Pa.'],
+      ['Which meter measures electric current?', 'ammeter', 'An ammeter is connected in series.'],
+      ['Which meter measures potential difference?', 'voltmeter', 'A voltmeter measures the p.d. across a component.'],
+      ['Is a voltmeter connected in series or in parallel with a component?', 'parallel|in parallel', 'A voltmeter goes across the component, in parallel.'],
+      ['Two bulbs are on separate branches of a parallel circuit. One bulb breaks. Does the other stay lit? Type yes or no.', 'yes', 'Each branch is its own complete loop.'],
+      ['Which electromagnetic waves from the Sun cause sunburn? (It starts with u.)', 'ultraviolet|UV|ultra violet|ultra-violet', 'Ultraviolet can damage skin cells.'],
+      ['Which electromagnetic waves are used to take pictures of broken bones?', 'x-rays|x-ray|xrays|xray|x rays|x ray', 'X-rays pass through soft tissue but are absorbed by bone.'],
+      ['Sound with a frequency too high for humans to hear (above 20,000 Hz) is called ___.', 'ultrasound', 'Ultrasound is used for scanning unborn babies.'],
+      ['A motor takes in 200 J and gives out 150 J of useful energy. What is its efficiency as a percentage?', '75', 'efficiency = 150 ÷ 200 = 0.75 = 75%.'],
+      ['Is coal a renewable or a non-renewable energy resource?', 'non-renewable|nonrenewable|non renewable', 'Coal took millions of years to form and will run out.'],
+      ['What do we call a huge group of billions of stars, such as the Milky Way?', 'galaxy', 'Our solar system is in the Milky Way galaxy.'],
+      ['Heat moving through a solid by vibrating particles is called ___.', 'conduction', 'Metals are good thermal conductors.'],
+      ['Heat moving through a liquid or gas as warmer fluid rises is called ___.', 'convection', 'Warm fluid is less dense, so it rises.'],
+      ['What is the chemical formula of ammonia?', 'NH3', 'One nitrogen and three hydrogens.'],
+    ],
+    [ // Hard
+      ['What is the part of an enzyme that the substrate fits into called?', 'active site|the active site', 'The substrate fits the active site like a key in a lock.'],
+      ['Which red protein in red blood cells carries oxygen?', 'haemoglobin|hemoglobin', 'Haemoglobin joins with oxygen to make oxyhaemoglobin.'],
+      ['Which pituitary hormone triggers ovulation? (Two letters, starting with L.)', 'LH|luteinising hormone|luteinizing hormone', 'A surge of LH releases an egg around day 14.'],
+      ['Which hormone made by the pancreas raises blood glucose? (It starts with g.)', 'glucagon', 'Glucagon makes the liver turn glycogen back into glucose.'],
+      ['A Bb parent and a bb parent have a child. What is the percentage chance the child is bb?', '50|1/2|0.5', 'The Punnett square gives Bb, Bb, bb, bb: 2 in 4.'],
+      ['Which sex chromosomes does a human male have? (Type two letters.)', 'XY', 'Males are XY; females are XX.'],
+      ['DNA is made of two strands twisted into a double ___.', 'helix|double helix', 'DNA is a polymer shaped like a twisted ladder.'],
+      ['A cell is 0.1 mm wide. In a photo its image is 20 mm wide. What is the magnification?', '200|x200|×200', 'magnification = image ÷ real = 20 ÷ 0.1 = 200.'],
+      ['A cell’s image is 8 mm long at a magnification of ×400. What is its real length in mm?', '0.02', 'real size = image ÷ magnification = 8 ÷ 400 = 0.02 mm.'],
+      ['Light, carbon dioxide and temperature can each hold back the rate of photosynthesis. What are they called? (Two words, starting with l.)', 'limiting factor|limiting factors', 'The factor in shortest supply limits the rate.'],
+      ['Four quadrats contain 2, 5, 3 and 6 daisies. What is the mean number of daisies per quadrat?', '4', 'mean = (2 + 5 + 3 + 6) ÷ 4 = 16 ÷ 4 = 4.'],
+      ['What do we call a plant shoot growing towards light?', 'phototropism|positive phototropism', 'Shoots are positively phototropic.'],
+      ['Which plant hormone controls phototropism? (It starts with a.)', 'auxin|auxins', 'Auxin builds up on the shaded side, making it grow faster.'],
+      ['What type of pathogen causes malaria: a bacterium, virus, fungus or protist?', 'protist|protists|protozoan|protozoa|protoctist', 'Malaria is a protist spread by mosquitoes.'],
+      ['What type of pathogen causes athlete’s foot: a bacterium, virus, fungus or protist?', 'fungus|fungi|fungal', 'Athlete’s foot is a fungal infection treated with antifungals.'],
+      ['What is the relative formula mass of calcium carbonate, CaCO₃? (Ca = 40, C = 12, O = 16)', '100', '40 + 12 + (3 × 16) = 100.'],
+      ['What is the relative formula mass of sulfuric acid, H₂SO₄? (H = 1, S = 32, O = 16)', '98', '(2 × 1) + 32 + (4 × 16) = 98.'],
+      ['How many moles are there in 10 g of calcium carbonate? (Mr = 100)', '0.1', 'moles = mass ÷ Mr = 10 ÷ 100 = 0.1.'],
+      ['25 g of salt is dissolved to make 0.5 dm³ of solution. What is the concentration in g/dm³? (Type just the number.)', '50', 'concentration = mass ÷ volume = 25 ÷ 0.5 = 50 g/dm³.'],
+      ['An atom has 11 protons and 12 neutrons. What is its mass number?', '23', 'mass number = protons + neutrons = 11 + 12 = 23.'],
+      ['Chlorine-37 has an atomic number of 17. How many neutrons does it have?', '20', 'neutrons = mass number − atomic number = 37 − 17 = 20.'],
+      ['What is the formula of magnesium oxide? (It contains Mg²⁺ and O²⁻ ions.)', 'MgO', 'The charges balance one to one.'],
+      ['What is the formula of calcium chloride? (It contains Ca²⁺ and Cl⁻ ions.)', 'CaCl2', 'Two Cl⁻ ions balance one Ca²⁺ ion.'],
+      ['In the electrolysis of molten lead bromide, which element forms at the cathode?', 'lead|Pb', 'Positive lead ions gain electrons at the cathode.'],
+      ['In the electrolysis of sodium chloride solution (brine), which gas forms at the anode?', 'chlorine|Cl2', 'Chloride ions lose electrons at the anode.'],
+      ['Hydrocarbons with a C=C double bond, such as ethene, are called ___.', 'alkenes|alkene', 'Alkenes decolourise bromine water.'],
+      ['What do we call breaking long-chain hydrocarbons into smaller, more useful ones?', 'cracking', 'Cracking makes shorter alkanes and alkenes.'],
+      ['A reaction makes 60 cm³ of gas in 30 s. What is the mean rate in cm³/s? (Type just the number.)', '2', 'rate = 60 ÷ 30 = 2 cm³/s.'],
+      ['What do we call the reactant that is used up first, limiting the amount of product? (It starts with l.)', 'limiting reactant|limiting reagent', 'The other reactant is in excess.'],
+      ['Diamond and graphite are both forms of carbon. Which one conducts electricity?', 'graphite', 'Graphite has delocalised electrons between its layers.'],
+      ['A 1500 kg car moves at 10 m/s. What is its kinetic energy in J?', '75000', 'KE = ½mv² = ½ × 1,500 × 10² = 75,000 J.'],
+      ['A 3 Ω resistor and a 5 Ω resistor are in series. What is the total resistance in Ω? (Type just the number.)', '8', 'In series, R = 3 + 5 = 8 Ω.'],
+      ['A 12 V supply drives a current of 3 A through a resistor. What is its resistance in Ω? (Type just the number.)', '4', 'R = V ÷ I = 12 ÷ 3 = 4 Ω.'],
+      ['A motor transfers 1200 J of energy in 60 s. What is its power in W?', '20', 'P = E ÷ t = 1,200 ÷ 60 = 20 W.'],
+      ['A current of 2 A flows through a 10 Ω resistor. What is the power in W? (Use P = I²R.)', '40', 'P = I²R = 2² × 10 = 40 W.'],
+      ['A 50 kg runner accelerates at 2 m/s². What resultant force acts on her, in N?', '100', 'F = ma = 50 × 2 = 100 N.'],
+      ['A 1000 kg car moves at 20 m/s. What is its momentum in kg m/s?', '20000', 'p = mv = 1,000 × 20 = 20,000 kg m/s.'],
+      ['A sample has an activity of 800 Bq and a half-life of 2 days. What is its activity after 6 days, in Bq? (Type just the number.)', '100', '6 days is 3 half-lives: 800 → 400 → 200 → 100 Bq.'],
+      ['Which radiation is a fast-moving electron from the nucleus: alpha, beta or gamma?', 'beta', 'A neutron turns into a proton and emits a beta particle.'],
+      ['How much energy heats 2 kg of water by 10 °C, in J? (c = 4200 J/kg °C)', '84000', 'E = mcΔT = 2 × 4,200 × 10 = 84,000 J.'],
+      ['A wave has a frequency of 4 Hz. What is its period in s?', '0.25', 'T = 1 ÷ f = 1 ÷ 4 = 0.25 s.'],
+      ['What does the gradient of a distance–time graph tell you?', 'speed|velocity|the speed', 'gradient = distance ÷ time = speed.'],
+      ['What does the area under a velocity–time graph tell you?', 'distance|distance travelled|distance traveled|displacement', 'velocity × time = distance travelled.'],
+      ['A ball is dropped from rest and accelerates at 10 m/s² for 3 s. What is its speed in m/s?', '30', 'v = u + at = 0 + 10 × 3 = 30 m/s.'],
+    ],
+  ],
+  };
+  ['english', 'science'].forEach((s) => CH_MORE[s].forEach((qs, i) => CH_BANKS[s][i].push(...qs)));
 
   // OCR GCSE Maths (J560): more question makers. Easy and Medium are Foundation tier, Hard is Higher tier.
   const chGcd = (x, y) => (y ? chGcd(y, x % y) : x);
@@ -17245,15 +17568,15 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       subject,
       paper,
       section: 'game-chess',
-      modes: ['solo'],
+      modes: ['solo', 'groups'],
       versions: {
         solo: 'Play chess against the computer on Easy, Medium or Hard. Answer a question before each move: right answers score points and earn power-ups.',
-        groups: '',
+        groups: 'Two players (or two teams) play each other on one screen. Each side picks its own level and answers its own questions before every move.',
         class: '',
       },
-      summary: `Play chess against the computer, but answer a question about ${topics} before every move. Get it right to move; get it wrong and you might miss your turn.`,
+      summary: `Play chess against the computer or a friend, but answer a question about ${topics} before every move. Get it right to move; get it wrong and you might miss your turn.`,
       skills,
-      players: 'On your own',
+      players: 'On your own against the computer, or 2 players (or teams) on one screen',
       time: '15 to 40 minutes',
       preview: () => chPreview(subject),
       progress: () => chProgress(id),
@@ -17268,13 +17591,16 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   const chSubjectOf = (id) => GAMES[id].subject;
 
   function chFresh(id) {
-    const base = { view: 'setup', settings: { level: 'easy', side: 'w', cpuQs: 'on' }, run: null };
+    const base = { view: 'setup', settings: { opponent: 'cpu', level: 'easy', side: 'w', cpuQs: 'on', levelW: 'easy', levelB: 'easy' }, run: null };
     try {
       const saved = JSON.parse(localStorage.getItem(CH_STORE + id));
       if (saved && typeof saved === 'object') {
         if (CH_LEVEL_IDS.includes(saved.level)) base.settings.level = saved.level;
         if (['w', 'b', 'random'].includes(saved.side)) base.settings.side = saved.side;
         if (['on', 'off'].includes(saved.cpuQs)) base.settings.cpuQs = saved.cpuQs;
+        if (['cpu', 'friend'].includes(saved.opponent)) base.settings.opponent = saved.opponent;
+        if (CH_LEVEL_IDS.includes(saved.levelW)) base.settings.levelW = saved.levelW;
+        if (CH_LEVEL_IDS.includes(saved.levelB)) base.settings.levelB = saved.levelB;
       }
     } catch (e) { /* storage unavailable */ }
     return base;
@@ -17285,10 +17611,19 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   const chS = () => state.ch[state.gameId];
   const chRun = () => (chS() ? chS().run : null);
   const chInPlay = () => state.screen === 'game' && CH_IDS.includes(state.gameId) && chS().view === 'play' && Boolean(chS().run);
+  // Two-player games: White and Black take turns on one screen. run.you is whoever's turn it is, and run.level,
+  // run.stats and run.missed are theirs; the other player's stats and missed questions wait in run.other and
+  // run.otherMissed until it's their turn.
+  const chFriend = (run) => Boolean(run) && run.mode === 'friend';
+  const CH_SIDE_NAME = { w: 'White', b: 'Black' };
+  const chStatsOf = (run, side) => (side === run.you ? run.stats : run.other);
+  // Against the computer, Black sees the board from their side. Two players share one screen, so White stays at the bottom.
+  const chFlipped = (run) => !chFriend(run) && run.you === 'b';
 
   function chProgress(id) {
     const s = state.ch[id];
     if (s.view !== 'play' || !s.run) return '';
+    if (chFriend(s.run)) return `A 2-player game is under way: move ${s.run.pos.n}, ${CH_SIDE_NAME[s.run.you]} to play.`;
     return `Your game is under way: move ${s.run.pos.n}, ${CH_LEVEL_NAMES[s.run.level]}.`;
   }
   function chPreview(subject) {
@@ -17309,6 +17644,9 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   function chOpen(id) {
     const s = state.ch[id];
     if (s.view === 'play' && !s.run) s.view = 'setup';
+    // Like the other games, "Groups" at the top of the site starts it ready for 2 players.
+    if (s.view === 'setup' && state.who === 'groups') s.settings.opponent = 'friend';
+    if (s.view === 'setup' && state.who === 'solo') s.settings.opponent = 'cpu';
     render();
     chResume();
   }
@@ -17320,9 +17658,10 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
 
   function chRender() {
     const s = chS();
-    $('ch-eyebrow').textContent = `${gameSubject(state.gameId).name} game · On your own`;
+    const two = s.view === 'setup' ? s.settings.opponent === 'friend' : chFriend(s.run);
+    $('ch-eyebrow').textContent = `${gameSubject(state.gameId).name} game · ${two ? '2 players' : 'On your own'}`;
     $('ch-title').textContent = 'Question Chess';
-    $('ch-lede').textContent = 'Play chess against the computer, and answer a question to make every move.';
+    $('ch-lede').textContent = two ? 'Play chess against a friend on one screen, and answer a question to make every move.' : 'Play chess against the computer, and answer a question to make every move.';
     $('ch-setup').hidden = s.view !== 'setup';
     $('ch-play').hidden = s.view !== 'play';
     $('ch-results').hidden = s.view !== 'results';
@@ -17337,9 +17676,46 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const st = s.settings;
     const subj = chSubjectOf(state.gameId);
     const what = { maths: 'a maths question (made up fresh each time, so they never run out)', english: 'an English question: spelling, punctuation, grammar, devices or homophones', science: 'a science question: cells, elements, food chains, forces, energy and more' }[subj];
+    const friend = st.opponent === 'friend';
+    const oppRow = `
+        <div class="option-row">
+          <span class="option-label" id="ch-opp-label">Play against</span>
+          <div class="pills pills-lg" role="radiogroup" aria-labelledby="ch-opp-label">${[['cpu', 'The computer'], ['friend', 'A friend (2 players)']].map(([v, l]) => pill('ch-opp', v, l, st.opponent === v)).join('')}</div>
+        </div>`;
+    if (friend) {
+      const levelRow = (side, val) => `
+        <div class="option-row">
+          <span class="option-label" id="ch-level-${side}-label">${CH_SIDE_NAME[side]}’s level</span>
+          <div class="pills pills-lg" role="radiogroup" aria-labelledby="ch-level-${side}-label">${CH_LEVEL_IDS.map((l) => pill(`ch-level-${side}`, l, CH_LEVEL_NAMES[l], val === l)).join('')}</div>
+        </div>`;
+      const wrongRule = (lvl) => ({ easy: 'another question (after 3 tries, they move anyway)', medium: 'one more try, then they miss their turn', hard: 'they miss their turn' }[lvl]);
+      $('ch-setup').innerHTML = `
+      <section class="block ch-opts" aria-labelledby="ch-opts-title">
+        <h2 id="ch-opts-title">Game options</h2>
+        ${oppRow}
+        <p class="help">Two players or two teams share this screen and take turns. White moves first.</p>
+        ${levelRow('w', st.levelW)}
+        ${levelRow('b', st.levelB)}
+        <p class="help">Each side gets questions at its own level, so a stronger player can take Hard while a newer one has Easy. Harder questions score more points.</p>
+      </section>
+      <section class="block rulebook ch-how" aria-labelledby="ch-how-title">
+        <h2 id="ch-how-title">How it works</h2>
+        <ol class="how-list">
+          <li>On your turn, click a piece you want to move. First you get ${what}.</li>
+          <li>Type your answer and press Enter. Get it right and you can move: click any of the highlighted squares. Then it’s the other player’s turn.</li>
+          <li>Right answers score points for your side (Easy ${CH_POINTS.easy}, Medium ${CH_POINTS.medium}, Hard ${CH_POINTS.hard}), plus ${CH_SPEED_BONUS} more if you answer within ${CH_SPEED_MS / 1000} seconds.</li>
+          <li>Get 3 right in a row to earn a ★ star. Spend a star on a power-up: <b>Hint</b> shows a good move and <b>Danger</b> shows which of your pieces can be taken.</li>
+          <li>A wrong answer shows the right one, and the question comes back to you later. White: ${wrongRule(st.levelW)}. Black: ${wrongRule(st.levelB)}. If you’re in check, you always get to move.</li>
+          <li>Checkmate wins the game. At the end you’ll see both players’ scores and the questions to practise.</li>
+        </ol>
+      </section>
+      <button type="submit" class="btn-primary btn-start" id="ch-start">Start the game</button>`;
+      return;
+    }
     $('ch-setup').innerHTML = `
       <section class="block ch-opts" aria-labelledby="ch-opts-title">
         <h2 id="ch-opts-title">Game options</h2>
+        ${oppRow}
         <div class="option-row">
           <span class="option-label" id="ch-level-label">Level</span>
           <div class="pills pills-lg" role="radiogroup" aria-labelledby="ch-level-label">${CH_LEVEL_IDS.map((l) => pill('ch-level', l, CH_LEVEL_NAMES[l], st.level === l)).join('')}</div>
@@ -17372,11 +17748,15 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const s = chS();
     const st = s.settings;
     chSave(state.gameId);
-    const you = st.side === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : st.side;
+    const friend = st.opponent === 'friend';
+    const you = friend ? 'w' : st.side === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : st.side;
     const pos = chFromFen(CH_START);
+    const freshStats = () => ({ asked: 0, right: 0, points: 0, streak: 0, best: 0, stars: 0, spent: 0 });
     s.run = {
       id: Date.now(),
-      level: st.level,
+      mode: friend ? 'friend' : 'cpu',
+      levels: friend ? { w: st.levelW, b: st.levelB } : null,
+      level: friend ? st.levelW : st.level,
       cpuQs: st.cpuQs === 'on',
       you,
       pos,
@@ -17398,8 +17778,10 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       turn: 0,
       used: [],
       missed: [], // questions to ask again: { q, due }
-      log: [], // every answer: { q, a, said, ok }
-      stats: { asked: 0, right: 0, points: 0, streak: 0, best: 0, stars: 0, spent: 0 },
+      log: [], // every answer: { q, a, said, ok, side }
+      stats: freshStats(),
+      other: friend ? freshStats() : null, // 2 players: the player who isn't moving
+      otherMissed: [],
       result: null,
     };
     if (you === 'w') chBeginTurn(s.run);
@@ -17424,12 +17806,18 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       run.used = run.used.concat(q.text).slice(-30);
       return q;
     }
-    const bank = CH_BANKS[subj][lvl];
-    let free = bank.map((_, i) => i).filter((i) => !run.used.includes(i));
-    if (!free.length) { run.used = []; free = bank.map((_, i) => i); }
-    const i = chPick(free);
-    run.used.push(i);
-    const [text, ans, why] = bank[i];
+    // Questions don't repeat in a game (both players share the list). If a level runs out, the nearest level lends
+    // its unused questions, and only when every question has been asked does it start again.
+    const banks = CH_BANKS[subj];
+    const order = [lvl, lvl - 1, lvl + 1, lvl - 2, lvl + 2].filter((k) => k >= 0 && k < banks.length);
+    let free = [];
+    for (const k of order) {
+      free = banks[k].filter(([text]) => !run.used.includes(text));
+      if (free.length) break;
+    }
+    if (!free.length) { run.used = []; free = banks[lvl]; }
+    const [text, ans, why] = chPick(free);
+    run.used.push(text);
     return { text, a: ans.split('|'), why };
   }
 
@@ -17446,7 +17834,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   }
   function chNum(s) {
     const n = chNorm(s).replace(/^(-?)\./, (_, sign) => `${sign}0.`).replace(/^£/, '').replace(/^[a-z]=/, '')
-      .replace(/\s*(cm2|cm3|cm|mm|km\/h|km|m\/s2|kg m\/s|kgm\/s|m\/s|n\/kg|n\/m|kg\/m3|kg|g|°c|°|degrees|%|j|n|v|w|a|s|c|hours|minutes|m|p)$/, '').trim();
+      .replace(/\s*(cm3\/s|g\/dm3|kwh|kw|hz|bq|pa|ω|ohms|mol|cm2|cm3|cm|mm|km\/h|km|m\/s2|kg m\/s|kgm\/s|m\/s|n\/kg|n\/m|kg\/m3|kg|g|°c|°|degrees|%|j|n|v|w|a|s|c|hours|minutes|m|p)$/, '').trim();
     return /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : NaN;
   }
   function chRight(said, q) {
@@ -17462,6 +17850,12 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   const chMyMoves = (run, from) => chLegal(run.pos).filter((m) => m.f === from);
 
   function chBeginTurn(run) {
+    if (chFriend(run) && run.you !== run.pos.t) {
+      run.you = run.pos.t;
+      run.level = run.levels[run.you];
+      [run.stats, run.other] = [run.other, run.stats];
+      [run.missed, run.otherMissed] = [run.otherMissed, run.missed];
+    }
     run.turn += 1;
     run.phase = 'pick';
     run.sel = -1;
@@ -17489,7 +17883,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     if (!said.trim()) { if (input) input.focus(); return; }
     const q = run.q;
     const ok = chRight(said, q);
-    run.log.push({ q: q.text, a: q.a[0], said, ok, why: q.why });
+    run.log.push({ q: q.text, a: q.a[0], said, ok, why: q.why, side: run.you });
     const st = run.stats;
     if (ok) {
       const quick = Date.now() - run.qAt <= CH_SPEED_MS;
@@ -17507,7 +17901,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       if (run.sel >= 0) run.cursor = run.sel;
     } else {
       st.streak = 0;
-      run.missed.push({ q: { text: q.text, a: q.a, why: q.why }, due: run.turn + 3 });
+      run.missed.push({ q: { text: q.text, a: q.a, why: q.why }, due: run.turn + (chFriend(run) ? 6 : 3) }); // turns count both players' in a 2-player game
       run.tries += 1;
       run.fb = { ok: false, said, q, then: chWrong(run) };
       run.phase = 'feedback';
@@ -17531,7 +17925,18 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const then = run.fb.then;
     if (then === 'again') { chAsk(run); pendingFocus = 'ch-answer'; }
     else if (then === 'move' || then === 'check') { run.phase = 'move'; pendingFocus = run.sel >= 0 ? `ch-sq-${run.sel}` : ''; }
-    else {
+    else if (chFriend(run)) {
+      const who = CH_SIDE_NAME[run.you];
+      run.pos = chPass(run.pos);
+      run.keys.push(chPosKey(run.pos));
+      run.moves.push({ side: run.you, san: '—' });
+      run.last = null;
+      run.fb = null;
+      chBeginTurn(run);
+      run.note = `${who} missed their turn. ${CH_SIDE_NAME[run.you]}’s move.${chInCheck(run.pos) ? ` ${CH_SIDE_NAME[run.you]} is in check!` : ''}`;
+      pendingFocus = `ch-sq-${run.cursor}`;
+      announce(run.note, `ch-pass-${run.moves.length}`);
+    } else {
       run.pos = chPass(run.pos);
       run.keys.push(chPosKey(run.pos));
       run.moves.push({ side: run.you, san: '—' });
@@ -17552,7 +17957,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const p = run.pos.b[sq];
     const mine = p !== '' && chSide(p) === run.you;
     if (run.phase === 'pick') {
-      if (!mine) { run.note = p === '' ? 'Click one of your own pieces first.' : 'That’s the computer’s piece. Click one of yours.'; chRenderPlay(); return; }
+      if (!mine) { run.note = p === '' ? 'Click one of your own pieces first.' : chFriend(run) ? `That’s ${CH_SIDE_NAME[chThem(run)]}’s piece. It’s ${CH_SIDE_NAME[run.you]}’s turn.` : 'That’s the computer’s piece. Click one of yours.'; chRenderPlay(); return; }
       if (!chMyMoves(run, sq).length) { run.note = `Your ${CH_PIECE_NAME[p.toUpperCase()]} on ${chName(sq)} can’t move right now. Pick another piece.`; chRenderPlay(); return; }
       run.sel = sq;
       run.note = '';
@@ -17605,8 +18010,19 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     run.hint = null;
     run.danger = false;
     run.note = '';
-    chApply(run, m);
+    const san = chApply(run, m);
     if (run.result) { render(); return; }
+    if (chFriend(run)) {
+      const who = CH_SIDE_NAME[run.you];
+      run.fb = null;
+      chBeginTurn(run);
+      run.cursor = m.t;
+      run.note = `${who} played ${chSay(san, m, who)}. ${CH_SIDE_NAME[run.you]}’s move.${chInCheck(run.pos) ? ` ${CH_SIDE_NAME[run.you]} is in check!` : ''}`;
+      pendingFocus = `ch-sq-${m.t}`;
+      chRenderPlay();
+      announce(run.note, `ch-move-${run.moves.length}`);
+      return;
+    }
     run.phase = 'cpu';
     chScheduleComputer();
     chRenderPlay();
@@ -17648,11 +18064,11 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   }
 
   // A move in words, for the "computer played" line and screen readers.
-  function chSay(san, m) {
+  function chSay(san, m, mover) {
     if (san.startsWith('O-O-O')) return 'castling on the queen’s side (O-O-O)';
     if (san.startsWith('O-O')) return 'castling on the king’s side (O-O)';
     const kind = CH_PIECE_NAME[m.p.toUpperCase()];
-    return `${san}: ${kind} ${chName(m.f)} to ${chName(m.t)}${m.x ? `, taking your ${CH_PIECE_NAME[m.x.toUpperCase()]}` : ''}${m.pr ? `, and it becomes a ${CH_PIECE_NAME[m.pr.toUpperCase()]}` : ''}`;
+    return `${san}: ${kind} ${chName(m.f)} to ${chName(m.t)}${m.x ? `, taking ${mover ? `${mover === 'White' ? 'Black' : 'White'}’s` : 'your'} ${CH_PIECE_NAME[m.x.toUpperCase()]}` : ''}${m.pr ? `, and it becomes a ${CH_PIECE_NAME[m.pr.toUpperCase()]}` : ''}`;
   }
 
   function chEnd(run, out) {
@@ -17675,7 +18091,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const run = chRun();
     if (!chCanPower(run)) return;
     if (kind === 'undo') {
-      if (run.snaps.length < 2) return;
+      if (run.snaps.length < 2 || chFriend(run)) return;
       run.snaps.pop();
       const back = run.snaps.pop();
       Object.assign(run, { pos: back.pos, keys: back.keys, moves: back.moves, last: back.last });
@@ -17729,7 +18145,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       play.innerHTML = `
         <div class="play-top">
           <div class="progress"><span class="progress-label" id="ch-top"></span></div>
-          <button type="button" class="btn-link" data-ch="resign">Resign and see my score</button>
+          <button type="button" class="btn-link" data-ch="resign" id="ch-resign">Resign and see my score</button>
         </div>
         <div class="ch-board-wrap"><div class="ch-board" id="ch-board" role="grid" aria-label="Chess board"></div></div>
         <div class="composer ch-panel" id="ch-panel"></div>
@@ -17741,7 +18157,10 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
         </section>`;
     }
     keepFocus(play, () => {
-      $('ch-top').textContent = `Move ${run.pos.n} · You’re ${run.you === 'w' ? 'White' : 'Black'} · ${CH_LEVEL_NAMES[run.level]}`;
+      $('ch-top').textContent = chFriend(run)
+        ? `Move ${run.pos.n} · ${CH_SIDE_NAME[run.you]} to play · White: ${CH_LEVEL_NAMES[run.levels.w]}, Black: ${CH_LEVEL_NAMES[run.levels.b]}`
+        : `Move ${run.pos.n} · You’re ${run.you === 'w' ? 'White' : 'Black'} · ${CH_LEVEL_NAMES[run.level]}`;
+      $('ch-resign').textContent = chFriend(run) ? `${CH_SIDE_NAME[run.you]} resigns` : 'Resign and see my score';
       chRenderBoard(run);
       chRenderPanel(run);
       chRenderSide(run);
@@ -17750,7 +18169,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
 
   function chRenderBoard(run) {
     const b = run.pos.b;
-    const flip = run.you === 'b';
+    const flip = chFlipped(run);
     const targets = new Set(run.phase === 'move' && run.sel >= 0 ? chMyMoves(run, run.sel).map((m) => m.t) : []);
     const danger = new Set(run.danger ? chDangerSquares(run) : []);
     const checkSq = chInCheck(run.pos) ? chKingSq(b, run.pos.t) : -1;
@@ -17792,7 +18211,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
         <p class="ch-stars"><span class="sr">Stars: ${run.stats.stars} of ${CH_MAX_STARS}.</span><span aria-hidden="true">${stars}</span> <span class="ch-stars-note">${run.stats.stars ? 'Spend a star:' : `Get 3 right in a row to earn a star (${run.stats.streak % 3} of 3 so far).`}</span></p>
         <div class="ch-power-btns">
           ${btn('hint', 'Hint', 'Shows a good move', !run.hint)}
-          ${btn('undo', 'Undo', 'Takes back your last move', run.snaps.length >= 2)}
+          ${chFriend(run) ? '' : btn('undo', 'Undo', 'Takes back your last move', run.snaps.length >= 2)}
           ${btn('danger', 'Danger', 'Shows which of your pieces can be taken', !run.danger)}
         </div>
       </div>`;
@@ -17812,9 +18231,9 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       again: 'Here’s another question.',
       move: 'That’s 3 tries, so make your move, but there are no points this time.',
       check: 'You’re in check, so you still get to move, but there are no points this time.',
-      pass: 'You miss your turn, so the computer moves again.',
+      pass: chFriend(run) ? `You miss your turn, so it’s ${CH_SIDE_NAME[chThem(run)]}’s move.` : 'You miss your turn, so the computer moves again.',
     }[f.then];
-    const label = { again: 'Next question', move: 'Make my move', check: 'Make my move', pass: 'Computer’s turn' }[f.then];
+    const label = { again: 'Next question', move: 'Make my move', check: 'Make my move', pass: chFriend(run) ? `${CH_SIDE_NAME[chThem(run)]}’s turn` : 'Computer’s turn' }[f.then];
     return `<div class="feedback ch-feedback" id="ch-feedback">
       <p class="fb-head wrong">Not quite. The answer is ${esc(f.q.a[0])}.</p>
       <p class="ch-said">You said: ${esc(f.said)}</p>
@@ -17828,16 +18247,17 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     const panel = $('ch-panel');
     const note = run.note ? `<p class="ch-note" role="status">${esc(run.note)}</p>` : '';
     const selName = run.sel >= 0 ? `your ${CH_PIECE_NAME[run.pos.b[run.sel].toUpperCase()]} on ${chName(run.sel)}` : '';
+    const whose = chFriend(run) ? `<span class="ch-turn ch-turn-${run.you}">${CH_SIDE_NAME[run.you]}</span> ` : '';
     let body = '';
     if (run.phase === 'pick') {
-      body = `<h2 class="ch-head">Your move</h2>
+      body = `<h2 class="ch-head">${chFriend(run) ? `${whose}to move` : 'Your move'}</h2>
         ${note}
         <p class="prompt">Click a piece you want to move. You’ll answer a question first.</p>
         ${chPowerRow(run)}`;
     } else if (run.phase === 'question') {
-      body = `<h2 class="ch-head">Answer to move ${esc(selName)}</h2>
+      body = `<h2 class="ch-head">${whose ? `${whose}to move ${esc(selName.replace(/^your /, 'their '))}` : `Answer to move ${esc(selName)}`}</h2>
         <form class="ch-q" id="ch-q-form" novalidate>
-          <p class="nc-label">${run.q.again ? 'A question you missed earlier' : `${CH_LEVEL_NAMES[run.level]} question`}${run.tries ? ` · try ${run.tries + 1}` : ''}</p>
+          <p class="nc-label">${run.q.again ? `A question ${chFriend(run) ? `${CH_SIDE_NAME[run.you]} missed` : 'you missed'} earlier` : `${CH_LEVEL_NAMES[run.level]} question`}${run.tries ? ` · try ${run.tries + 1}` : ''}</p>
           <p class="prompt ch-prompt" id="ch-prompt">${esc(run.q.text)}</p>
           <label class="sr" for="ch-answer">Your answer</label>
           <input id="ch-answer" class="word-input spell-input ch-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ch-prompt">
@@ -17845,9 +18265,9 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
           <p class="keys-hint">Answer within ${CH_SPEED_MS / 1000} seconds for a speed bonus. You can click a different piece while you think.</p>
         </form>`;
     } else if (run.phase === 'feedback') {
-      body = chFeedbackHTML(run);
+      body = `${whose ? `<h2 class="ch-head">${whose}to move</h2>` : ''}${chFeedbackHTML(run)}`;
     } else if (run.phase === 'move') {
-      body = `${chFeedbackHTML(run)}
+      body = `${whose ? `<h2 class="ch-head">${whose}to move</h2>` : ''}${chFeedbackHTML(run)}
         ${note}
         <p class="prompt">${run.sel >= 0 ? `Now move ${esc(selName)}: click a highlighted square. Or click another of your pieces.` : 'Now click the piece you want to move.'}</p>
         ${chPowerRow(run)}`;
@@ -17863,13 +18283,29 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
 
   function chRenderSide(run) {
     const st = run.stats;
-    $('ch-score').innerHTML = `
+    if (chFriend(run)) {
+      const answered = (side) => run.log.filter((l) => l.side === side).length;
+      const col = (side) => {
+        const s = chStatsOf(run, side);
+        return `<div class="ch-player${side === run.you ? ' now' : ''}">
+          <h3>${CH_SIDE_NAME[side]} <span class="ch-player-level">${CH_LEVEL_NAMES[run.levels[side]]}</span>${side === run.you ? ' <span class="ch-to-play">to play</span>' : ''}</h3>
+          <dl class="scoreline ch-scoreline">
+            <div><dt>Points</dt><dd>${s.points}</dd></div>
+            <div><dt>Right</dt><dd>${s.right}/${answered(side)}</dd></div>
+            <div><dt>Streak</dt><dd>${s.streak}</dd></div>
+            <div><dt>Stars</dt><dd>${s.stars}</dd></div>
+          </dl>
+        </div>`;
+      };
+      $('ch-score').innerHTML = `<div class="ch-players">${col('w')}${col('b')}</div>`;
+    } else $('ch-score').innerHTML = `
       <dl class="scoreline ch-scoreline">
         <div><dt>Points</dt><dd>${st.points}</dd></div>
         <div><dt>Right</dt><dd>${st.right}/${run.log.length}</dd></div>
         <div><dt>Streak</dt><dd>${st.streak}</dd></div>
         <div><dt>Stars</dt><dd>${st.stars}</dd></div>
       </dl>`;
+    $('ch-side-title').textContent = chFriend(run) ? 'Scores' : 'Score';
     const rows = [];
     let row = null;
     run.moves.forEach((mv, i) => {
@@ -17887,6 +18323,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
   // ---- Results ----
   function chRenderResults() {
     const run = chRun();
+    if (chFriend(run)) { chRenderResults2(run); return; }
     const r = run.result;
     const won = r.winner === run.you;
     const how = {
@@ -17924,6 +18361,53 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       </section>` : ''}`;
   }
 
+  function chRenderResults2(run) {
+    const r = run.result;
+    const win = r.winner ? CH_SIDE_NAME[r.winner] : '';
+    const how = {
+      mate: `Checkmate! ${win} wins.`,
+      stalemate: 'Stalemate: a draw. The side to move had no legal moves but wasn’t in check.',
+      fifty: 'A draw: 50 moves each with no capture or pawn move.',
+      repeat: 'A draw: the same position came up three times.',
+      material: 'A draw: there aren’t enough pieces left to checkmate.',
+      resign: `${CH_SIDE_NAME[r.winner === 'w' ? 'b' : 'w']} resigned, so ${win} wins.`,
+    }[r.kind];
+    const card = (side) => {
+      const st = chStatsOf(run, side);
+      const mine = run.log.filter((l) => l.side === side);
+      return `<div class="ch-pcard ch-pcard-${side}${r.winner === side ? ' won' : ''}">
+        <p class="eyebrow">${CH_SIDE_NAME[side]} · ${CH_LEVEL_NAMES[run.levels[side]]}${r.winner === side ? ' · Winner' : ''}</p>
+        <dl class="stats">
+          <div><dt>Questions right</dt><dd>${st.right} of ${mine.length}</dd></div>
+          <div><dt>Points</dt><dd>${st.points}</dd></div>
+          <div><dt>Best streak</dt><dd>${st.best}</dd></div>
+          <div><dt>Power-ups used</dt><dd>${st.spent}</dd></div>
+        </dl>
+      </div>`;
+    };
+    const wrong = (side) => run.log.filter((l) => l.side === side && !l.ok);
+    const missedList = (side) => (wrong(side).length ? `<h3>${CH_SIDE_NAME[side]}</h3>
+        <ul class="ch-missed">${wrong(side).map((l) => `<li><p>${esc(l.q)}</p><p><b>Answer: ${esc(l.a)}</b> <span class="ch-said">(${CH_SIDE_NAME[side]} said ${esc(l.said)})</span></p><p class="ch-why">${esc(l.why)}</p></li>`).join('')}</ul>` : '');
+    const ws = chStatsOf(run, 'w').points;
+    const bs = chStatsOf(run, 'b').points;
+    const pts = ws === bs ? `Both players scored ${ws} points from questions.` : `${ws > bs ? 'White' : 'Black'} scored more points from questions: ${Math.max(ws, bs)} to ${Math.min(ws, bs)}.`;
+    $('ch-results').innerHTML = `
+      <div class="ch-report">
+        <p class="eyebrow">Question Chess · 2 players · ${run.pos.n} moves</p>
+        <h2 class="comment">${esc(how)}</h2>
+        <p class="result-note">${esc(pts)}</p>
+      </div>
+      <div class="ch-reports">${card('w')}${card('b')}</div>
+      <div class="actions">
+        <button type="button" class="btn-primary" data-ch="again">Play again</button>
+        <button type="button" class="btn-ghost" data-ch="setup">Change the settings</button>
+      </div>
+      ${wrong('w').length || wrong('b').length ? `<section class="block results-extra" aria-labelledby="ch-missed-title">
+        <h2 id="ch-missed-title">Questions to practise</h2>
+        ${missedList('w')}${missedList('b')}
+      </section>` : ''}`;
+  }
+
   // ---- Keys and clicks ----
   function chKey(e) {
     if (!chInPlay()) return;
@@ -17932,7 +18416,7 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
     if (sqEl && /^Arrow(Up|Down|Left|Right)$/.test(e.key)) {
       e.preventDefault();
       const sq = Number(sqEl.dataset.sq);
-      const flip = run.you === 'b' ? -1 : 1;
+      const flip = chFlipped(run) ? -1 : 1;
       let r = Math.floor(sq / 8);
       let f = sq % 8;
       if (e.key === 'ArrowUp') r -= flip;
@@ -17978,7 +18462,11 @@ purpose. It is provided "as is" without express or implied warranty.</pre>
       if (t.name === 'ch-level') st.level = t.value;
       else if (t.name === 'ch-side') st.side = t.value;
       else if (t.name === 'ch-cpuqs') st.cpuQs = t.value;
+      else if (t.name === 'ch-opp') st.opponent = t.value;
+      else if (t.name === 'ch-level-w') st.levelW = t.value;
+      else if (t.name === 'ch-level-b') st.levelB = t.value;
       else return;
+      if (t.name === 'ch-opp') { chSave(state.gameId); pendingFocus = t.id; render(); return; }
       chSave(state.gameId);
       pendingFocus = t.id;
       keepFocus($('ch-setup'), chRenderSetup);
