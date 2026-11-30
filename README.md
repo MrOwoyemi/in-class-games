@@ -22,12 +22,14 @@ It works best on a computer or interactive whiteboard. It also works on tablets 
 
 | Subject | Games |
 |---|---|
-| Maths | FizzBuzz, Times Table Sprint, Hit the Target, Fraction Wall, Pick a Square |
-| English (Eduqas C700QS) | Spelling Challenge (AO6), Punctuation Fix (AO6), Homophone Hunt (AO6), Proofread the Page (AO6: grammar), Device Detective (AO2), Pick a Square (AO6 and AO2) |
-| Science | Periodic Pairs, Label the Cell, Food Web Builder, Pick a Square |
+| Maths | FizzBuzz, Times Table Sprint, Hit the Target, Fraction Wall, Pick a Square, Question Chess (OCR J560) |
+| English (Eduqas C700QS) | Spelling Challenge (AO6), Punctuation Fix (AO6), Homophone Hunt (AO6), Proofread the Page (AO6: grammar), Device Detective (AO2), Pick a Square (AO6 and AO2), Question Chess (OCR J351) |
+| Science | Periodic Pairs, Label the Cell, Food Web Builder, Pick a Square, Question Chess (OCR J250) |
 | Computing KS3 (Years 7 and 8) | Cyber Safe (online safety, sources and copyright), Typing Trainer, Binary Switches (binary basics), Code Shuffle (Python, Year 7 and Year 8 programs), Pick a Square |
 | Computing KS4 (Years 9 to 11, AQA 8525) | Binary Switches (3.3.1, 3.3.2 and 3.3.4), Logic Gate Lights (3.4.2), Code Shuffle (3.1 and 3.2), Cyber Safe (3.6, plus online safety), Typing Trainer, Pick a Square (3.1 to 3.6) |
 | Creative iMedia (OCR J834) | Crew Call (R093 1.2: job roles), Who's It For? (R093 2.1, 2.3 and 2.4: purpose, audience and research), Guess the Logo: 26 brand logos (R094: visual identity), Pick a Square (R093 and R094 recap) |
+
+Question Chess is in Maths, English and Science. Play chess against the computer on Easy, Medium or Hard, or against a friend on one screen (2 players or teams, each choosing their own level; Undo is off in 2-player games), and type the answer to a question before every move. Right answers score points, and 3 in a row earns a star to spend on a Hint, an Undo or a Danger map. A wrong answer shows the right one and comes back later; on Medium and Hard it can cost you your turn (never while you're in check). Its questions follow OCR: GCSE Mathematics (J560), Foundation tier on Easy and Medium and Higher tier on Hard; GCSE English Language (J351); and GCSE Combined Science A, Gateway (J250). Maths questions are made up fresh each time; English and Science have 112 written questions at each level (336 each), and a question isn't repeated in a game unless it was answered wrong.
 
 Pick a Square is in every subject: a board of 5 topics with questions worth 100 to 500 points, built from that subject's own questions. Teams take turns to pick a square, a wrong answer can be stolen by the next team, and two squares hide double points.
 
